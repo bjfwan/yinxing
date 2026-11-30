@@ -2,7 +2,7 @@
 
 更新时间：2026-11-30
 
-线上最新发布为 [v2.5.1](release/v2.5.1.md)；v2.5.2 已撤回。
+本次发布为 [v2.5.2（versionCode 28）](release/v2.5.2.md)。下载与版本以[官网](https://yinxing.722688.xyz)为准。
 
 > 公开仓只保留对外读者需要的文档。内部工程、自动化规格、测试与发布流程资料不对外发布。
 
@@ -22,7 +22,7 @@
 ### 许可与发布
 
 - [许可说明（根目录）](../LICENSING.md)：分版本许可与免费承诺
-- 版本发布说明：[v2.5.0](release/v2.5.0.md)、[v2.4.1](release/v2.4.1.md)、[v2.4.0](release/v2.4.0.md)、[v2.3.0](release/v2.3.0.md)、[v2.2.0](release/v2.2.0.md)、[v2.1.1](release/v2.1.1.md)、[v2.1.0](release/v2.1.0.md)、[v2.0.0](release/v2.0.0.md)
+- 版本发布说明：[v2.5.2](release/v2.5.2.md)、[v2.5.1](release/v2.5.1.md)、[v2.5.0](release/v2.5.0.md)；更早的版本见[历史版本](https://yinxing.722688.xyz/versions.html)。
 
 ### 官网与下载页物料
 

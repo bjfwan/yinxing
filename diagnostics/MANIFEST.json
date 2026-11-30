@@ -1,14 +1,14 @@
 {
   "module": "yinxing-diagnostics",
-  "appVersionName": "2.5.1",
-  "appVersionCode": 26,
+  "appVersionName": "2.5.2",
+  "appVersionCode": 28,
   "diagnosticSchemaVersion": 5,
-  "sourceCommit": "3669e2b",
-  "generatedAt": "2026-11-24T04:10:47.922Z",
+  "sourceCommit": "08b650e",
+  "generatedAt": "2026-11-30T08:29:52.759Z",
   "apk": {
     "file": "app-release.apk",
-    "sha256": "e9705ba27c125e7abd7a16eb0faa547c7d88f94e2ce8080e9f78319b40e91f38",
-    "bytes": 3311659
+    "sha256": "5e7e118b010ebe1189894af188885a576c9166652b195184a47bb2d73080cb96",
+    "bytes": 3333175
   },
   "files": [
     {
@@ -44,8 +44,8 @@
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterClient.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterClient.kt",
-      "sha256": "224e224e0e6758813cd0973b4407cad41243beab8542c017014636cce8a8e568",
-      "bytes": 14468
+      "sha256": "5f8b18c9d2fda4aefae246a137746484b083e48ce795f0a48f809c564d04a3da",
+      "bytes": 14850
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterCrashReporter.kt",
@@ -98,8 +98,14 @@
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterFailureSample.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterFailureSample.kt",
-      "sha256": "5862a63d2c9fc2a87d9ace74937b46dc0d653d345612f72d7ed8a2f968ac8573",
-      "bytes": 10834
+      "sha256": "0e363e46c6599a7ee7a95434f4bd1465777ba7b359e6c05c3497c4b87042f88e",
+      "bytes": 11656
+    },
+    {
+      "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterFeedback.kt",
+      "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterFeedback.kt",
+      "sha256": "eeb801446841cec663bed546f3b166a85a4da760ba8d1cf0cb121abc45ceff5a",
+      "bytes": 2959
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterHeartbeat.kt",
@@ -146,8 +152,8 @@
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterSettingEventFactory.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterSettingEventFactory.kt",
-      "sha256": "be25feec67291f3cc5052d7404ba205e83f23087489e378c135e86f073153ac9",
-      "bytes": 10740
+      "sha256": "423753d1669b0c8c0e92a68410d985bbcc3d5f58e2eb57c449963dc163381835",
+      "bytes": 12622
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterStructuredReport.kt",

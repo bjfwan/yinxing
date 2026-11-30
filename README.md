@@ -10,7 +10,7 @@
 [![Download](https://img.shields.io/badge/下载-APK-B8882A?labelColor=1C1914&style=flat-square&logo=android&logoColor=white)](https://yinxing.722688.xyz)
 [![Platform](https://img.shields.io/badge/Android-7.0%2B-0369A1?labelColor=1C1914&style=flat-square&logo=android&logoColor=white)](#下载安装)
 [![Source Version](https://img.shields.io/badge/source-v2.3.0-B8882A?labelColor=1C1914&style=flat-square)](https://github.com/bjfwan/yinxing/releases/tag/v2.3.0)
-[![Latest Release](https://img.shields.io/badge/release-v2.5.1-B8882A?labelColor=1C1914&style=flat-square)](https://yinxing.722688.xyz)
+[![Latest Release](https://img.shields.io/badge/release-v2.5.2-B8882A?labelColor=1C1914&style=flat-square)](https://yinxing.722688.xyz)
 [![Stars](https://img.shields.io/github/stars/bjfwan/yinxing?color=B8882A&labelColor=1C1914&style=flat-square)](https://github.com/bjfwan/yinxing/stargazers)
 
 **大字、大图标只是起点。银杏真正想解决的是：长辈能不能稳定地找到家人、拨出电话，并在不同手机和软件版本上继续用下去。**
@@ -19,9 +19,13 @@
 
 ---
 
-当前开发版本：`v2.5.2`（已撤回，修正「我的反馈」弹窗后再验收）；线上最新发布：`v2.5.1`（versionCode 26）。
+## 最新发布：v2.5.2（2026-11-30，versionCode 28）
 
-## 最新发布：v2.5.1（2026-11-24）
+修复「我的反馈」加载结束后正文区过小的问题。已安装撤回包（27）的设备可直接检查更新，不用卸载。新版可查看本机反馈的处理进度，也保留微信通话和运行稳定性优化。
+
+[查看 v2.5.2 发布说明](docs/release/v2.5.2.md) · [前往官网下载](https://yinxing.722688.xyz)
+
+### 上一版：v2.5.1（2026-11-24）
 
 本次更新针对日志上报中反馈的问题集中修复，覆盖微信通话、权限判定、更新安装、天气与运行稳定性，并统一了设置页的状态表达与引导流程。
 
