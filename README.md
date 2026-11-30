@@ -210,9 +210,9 @@ v2.5.1 代码基线（2026-11-24，versionCode 26）：`1518 tests, 0 failed, 0 
 | 条款更新提醒 | 已发布（v2.5.0：v2.4.1 及以前无此能力） |
 | 远程协助、云同步、账号体系 | 当前不在范围内 |
 
-工程基线：线上最新发布包 v2.5.1（2026-11-24，versionCode 26）为 `1518 tests, 0 failed, 0 skipped`（248 个测试类）、`lintRelease` `0 errors / 284 warnings`，Release 构建与 APK v2 签名校验通过。该版为纯修复版，改动来自诊断日志上报的失败样本。
+当前安装包的构建、签名和真机验证边界见 [GitHub 最新发布](https://github.com/bjfwan/yinxing/releases/latest)。
 
-2026-11-24 验证边界：Node 发布 / 法务 / 站点契约 **46 项全通过**；真机只在 vivo V1938CT（Android 10）做覆盖升级冒烟（版本号、权限判定、无障碍跳转返回、版本特性、正式包隐藏排障入口、无崩溃）；**微信真实通话、通知四种异常状态、更新安装拒绝分支、跌倒授权接续、同名城市切换未复走**；息屏 / 锁屏、多厂商 ROM、更多微信版本、耳机真实输出、真实 SIM 系统电话未验收。
+历史验收记录（v2.5.1，2026-11-24）：Node 发布 / 法务 / 站点契约 **46 项全通过**；真机只在 vivo V1938CT（Android 10）做覆盖升级冒烟（版本号、权限判定、无障碍跳转返回、版本特性、正式包隐藏排障入口、无崩溃）；**微信真实通话、通知四种异常状态、更新安装拒绝分支、跌倒授权接续、同名城市切换未复走**；息屏 / 锁屏、多厂商 ROM、更多微信版本、耳机真实输出、真实 SIM 系统电话未验收。
 
 任何基于无障碍服务操作第三方应用的方案都会受到系统、微信版本和厂商 ROM 的影响。银杏的目标不是假装这些差异不存在，而是让流程能够识别状态、有限恢复，并在失败后留下可分析的证据。
 
@@ -261,7 +261,7 @@ v2.5.1 代码基线（2026-11-24，versionCode 26）：`1518 tests, 0 failed, 0 
 
 ### [下载最新 APK](https://yinxing.722688.xyz)
 
-线上最新发布：`v2.5.1`（versionCode 26，2026-11-24）
+版本号与备用下载：[GitHub 最新发布](https://github.com/bjfwan/yinxing/releases/latest)。
 
 > 本仓库源码公开至 `v2.3.0`；`v2.4.0` 起仅提供 APK，详见下方「许可与开源范围」。
 
@@ -342,7 +342,7 @@ yinxing/
 | [产品原则](PRODUCT.md) | 产品目标、原则与无障碍要求 |
 | [首页兼容策略](docs/architecture/home-navigation-compatibility.md) | 默认桌面与厂商回退原则 |
 | [许可说明](LICENSING.md) | 分版本许可与免费承诺 |
-| 版本发布说明 | [v2.5.0](docs/release/v2.5.0.md)、[v2.4.1](docs/release/v2.4.1.md)、[v2.4.0](docs/release/v2.4.0.md)、[v2.3.0](docs/release/v2.3.0.md)、[v2.2.0](docs/release/v2.2.0.md)、[v2.1.1](docs/release/v2.1.1.md)、[v2.1.0](docs/release/v2.1.0.md)、[v2.0.0](docs/release/v2.0.0.md) |
+| [版本发布说明](docs/README.md#许可与发布) | 各版发布说明及[官网历史版本](https://yinxing.722688.xyz/versions) |
 
 ---
 
