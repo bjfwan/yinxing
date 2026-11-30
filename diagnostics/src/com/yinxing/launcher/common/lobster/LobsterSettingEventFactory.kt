@@ -1,5 +1,10 @@
 package com.yinxing.launcher.common.lobster
 
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
 enum class LobsterSetting(val action: String, val label: String) {
     AUTO_ANSWER("change_auto_answer", "自动接听"),
     WECHAT_AUTO_ANSWER("change_wechat_auto_answer", "微信来电自动接听"),
@@ -31,12 +36,27 @@ enum class LobsterPermissionTarget(val actionPart: String, val label: String) {
     CONTACTS("contacts", "通讯录权限")
 }
 
-/** 权限/白名单引导返回后的结果分类：已就绪 / 用户取消 / 系统限制 / 未授予。 */
-enum class LobsterPermissionGuidanceOutcome(val wireValue: String, val label: String) {
+/** 只按已观测的结果归类，不把系统设置未变化当成人为取消。 */
+enum class LobsterPermissionGuidanceOutcome(val wireValue: String, val label: String, val isError: Boolean = false) {
     GRANTED("granted", "已就绪"),
     USER_CANCELLED("user_cancelled", "用户取消"),
-    SYSTEM_RESTRICTED("system_restricted", "系统限制"),
-    NOT_GRANTED("not_granted", "未授予")
+    NOT_GRANTED("not_granted", "仍未开启（原因未确认）"),
+    SYSTEM_RESTRICTED("system_restricted", "受系统限制", isError = true),
+    LAUNCH_FAILED("launch_failed", "无法打开授权入口", isError = true),
+    VERIFICATION_FAILED("verification_failed", "无法核实授权结果", isError = true)
+}
+
+enum class LobsterPermissionEvidence(val wireValue: String) {
+    SETTINGS_RETURN("settings_return"),
+    RUNTIME_CALLBACK("runtime_callback"),
+    ROLE_RESULT_CANCELLED("role_result_cancelled"),
+    ROLE_RESULT_OK("role_result_ok"),
+    ROLE_RESULT_OTHER("role_result_other"),
+    ROLE_UNAVAILABLE("role_unavailable"),
+    ROLE_CHECK_FAILED("role_check_failed"),
+    CANCEL_BUTTON("cancel_button"),
+    SETTINGS_LAUNCH("open_permission_settings"),
+    RUNTIME_LAUNCH("launch_permission_dialog")
 }
 
 object LobsterSettingEventFactory {
@@ -132,43 +152,78 @@ object LobsterSettingEventFactory {
         granted: Boolean,
         deniedOutcome: LobsterPermissionGuidanceOutcome? = null
     ): LobsterUsageEvent {
-        val result = if (granted) "已授予" else "未授予${deniedOutcome?.let { "（${it.label}）" } ?: ""}"
-        return LobsterUsageEvent(
+        val outcome = if (granted) LobsterPermissionGuidanceOutcome.GRANTED
+            else deniedOutcome ?: LobsterPermissionGuidanceOutcome.NOT_GRANTED
+        return permissionEvent(
             scene = "权限申请",
-            status = if (granted) LobsterReportStatus.SUCCESS else LobsterReportStatus.ERROR,
-            summary = "${target.label}$result",
-            logLine = "[权限] ${target.label}$result",
-            details = if (granted) LobsterReportDetails() else LobsterReportDetails(
-                errorCode = "PERMISSION_DENIED",
-                failedStep = deniedOutcome?.wireValue ?: "request_permission"
-            ),
-            category = LobsterLogCategory.SETTINGS,
-            eventType = if (granted) LobsterEventType.OPERATION else LobsterEventType.ERROR,
-            action = "request_${target.actionPart}_permission"
+            targetLabel = target.label,
+            action = "request_${target.actionPart}_permission",
+            outcome = outcome,
+            evidence = LobsterPermissionEvidence.RUNTIME_CALLBACK,
+            codePrefix = "PERMISSION",
+            errorCode = "PERMISSION_DENIED",
         )
     }
 
-    /** 跳转系统设置返回后的闭环结果：只报结论与原因，不展开设备细节。 */
+    /** 跳转系统设置返回后的闭环结果：只报结论与证据，不展开设备细节。 */
     fun permissionGuidanceResult(
         targetLabel: String,
         action: String,
-        outcome: LobsterPermissionGuidanceOutcome
+        outcome: LobsterPermissionGuidanceOutcome,
+        evidence: LobsterPermissionEvidence = LobsterPermissionEvidence.SETTINGS_RETURN,
+    ) = permissionEvent(
+        scene = "权限引导", targetLabel = targetLabel, action = action, outcome = outcome,
+        evidence = evidence, codePrefix = "PERMISSION_GUIDANCE",
+    )
+
+    private fun permissionEvent(
+        scene: String,
+        targetLabel: String,
+        action: String,
+        outcome: LobsterPermissionGuidanceOutcome,
+        evidence: LobsterPermissionEvidence,
+        codePrefix: String,
+        errorCode: String? = null,
     ): LobsterUsageEvent {
-        val granted = outcome == LobsterPermissionGuidanceOutcome.GRANTED
+        val status = when {
+            outcome == LobsterPermissionGuidanceOutcome.GRANTED -> LobsterReportStatus.SUCCESS
+            outcome.isError -> LobsterReportStatus.ERROR
+            else -> LobsterReportStatus.REPORTED
+        }
+        val resultCode = "${codePrefix}_${outcome.name}"
+        val summary = "$targetLabel${outcome.label}"
+        val detail = "result=${outcome.wireValue} evidence=${evidence.wireValue}"
         return LobsterUsageEvent(
-            scene = "权限引导",
-            status = if (granted) LobsterReportStatus.SUCCESS else LobsterReportStatus.ERROR,
-            summary = "$targetLabel${outcome.label}",
-            logLine = "[权限引导] $targetLabel${outcome.label}",
-            details = if (granted) LobsterReportDetails() else LobsterReportDetails(
-                errorCode = "PERMISSION_GUIDANCE_${outcome.wireValue.uppercase()}",
-                failedStep = "verify_after_return"
+            scene = scene,
+            status = status,
+            summary = summary,
+            logLine = "[$scene] $summary $detail",
+            details = LobsterReportDetails(
+                resultCode = resultCode,
+                errorCode = if (outcome.isError) errorCode ?: resultCode else null,
+                failedStep = if (outcome.isError) evidence.wireValue else null,
+                steps = listOf(LobsterTraceStep(
+                    stepCode = evidence.wireValue,
+                    stepName = "权限结果",
+                    action = action,
+                    outcome = when (status) {
+                        LobsterReportStatus.SUCCESS -> LobsterStepOutcome.SUCCESS
+                        LobsterReportStatus.ERROR -> LobsterStepOutcome.ERROR
+                        else -> LobsterStepOutcome.REPORTED
+                    },
+                    detail = detail,
+                    occurredAt = permissionTimestamp(),
+                )),
             ),
             category = LobsterLogCategory.SETTINGS,
-            eventType = if (granted) LobsterEventType.OPERATION else LobsterEventType.ERROR,
-            action = action
+            eventType = if (outcome.isError) LobsterEventType.ERROR else LobsterEventType.OPERATION,
+            action = action,
         )
     }
+
+    private fun permissionTimestamp(): String = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply {
+        timeZone = TimeZone.getTimeZone("UTC")
+    }.format(Date())
 
     fun permissionGuidanceRequested(targetLabel: String, action: String): LobsterUsageEvent = LobsterUsageEvent(
         scene = "权限引导",
@@ -197,13 +252,10 @@ object LobsterSettingEventFactory {
         eventType = LobsterEventType.OPERATION
     )
 
-    fun defaultLauncherResult(enabled: Boolean) = operation(
-        summary = if (enabled) "默认桌面设置成功" else "默认桌面未设置成功",
+    fun defaultLauncherResult(enabled: Boolean) = permissionGuidanceResult(
+        targetLabel = "默认桌面",
         action = "set_default_launcher",
-        status = if (enabled) LobsterReportStatus.SUCCESS else LobsterReportStatus.ERROR,
-        eventType = if (enabled) LobsterEventType.OPERATION else LobsterEventType.ERROR,
-        errorCode = if (enabled) null else "DEFAULT_LAUNCHER_NOT_SET",
-        failedStep = if (enabled) null else "request_default_launcher"
+        outcome = if (enabled) LobsterPermissionGuidanceOutcome.GRANTED else LobsterPermissionGuidanceOutcome.NOT_GRANTED,
     )
 
     fun autoAnswerDelayChanged() = operation(
