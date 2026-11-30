@@ -16,13 +16,9 @@ data class LobsterFailureUiState(
     val clickableCount: Int,
     val editableCount: Int,
     val maxDepth: Int,
-    val recentWindowClass: String? = null,
-    val tabLabelHits: List<String>? = null,
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         safeClass(windowClass)?.let { put("window_class", it) }
-        safeWeChatClass(recentWindowClass)?.let { put("recent_window_class", it) }
-        tabLabelHits?.let { hits -> put("tab_label_hits", JSONArray(weChatTabLabels.filter(hits::contains))) }
         safeEnum(semanticPage)?.let { put("semantic_page", it) }
         safeEnum(route)?.let { put("route", it) }
         put("resource_ids", JSONArray(resourceIds.filter(::isSafeResourceId).distinct().sorted().take(40)))
@@ -44,10 +40,6 @@ data class LobsterFailureUiState(
             clickableCount = json.optInt("clickable_count"),
             editableCount = json.optInt("editable_count"),
             maxDepth = json.optInt("max_depth"),
-            recentWindowClass = safeWeChatClass(json.optString("recent_window_class")),
-            tabLabelHits = json.optJSONArray("tab_label_hits")?.toStringList()?.let { hits ->
-                weChatTabLabels.filter(hits::contains)
-            },
         )
     }
 }
@@ -81,7 +73,7 @@ data class LobsterFailureSample(
         }
         targetVersionCode?.takeIf { it >= 0L }?.let { put("target_version_code", it) }
         // 保留两位小数再入库：1.3f 直接转 double 会写成 1.2999999523162842，控制台里同一档大字被拆成多值。
-        fontScale?.takeIf { it.isFinite() && it > 0f }?.let {
+        fontScale?.takeIf { it > 0f }?.let {
             put("font_scale", String.format(Locale.US, "%.2f", it).toDouble())
         }
         put("ui_state", uiState.toJson())
@@ -220,8 +212,6 @@ private val safeReasonValue = Regex("^[A-Za-z0-9_.-]{1,120}$")
 private val safeTraceId = Regex("^[A-Za-z0-9_-]{1,160}$")
 private val safeResourceId = Regex("^com\\.tencent\\.mm:id/[A-Za-z0-9_]{1,80}$")
 private val safeClassName = Regex("^(?:android|androidx|com\\.tencent\\.mm)\\.[A-Za-z0-9_.$]{1,180}$")
-private val safeWeChatClassName = Regex("^com\\.tencent\\.mm\\.[A-Za-z0-9_.$]{1,180}$")
-private val weChatTabLabels = listOf("微信", "通讯录", "发现", "我")
 
 private fun isSafeFingerprint(value: String): Boolean = safeFingerprint.matches(value)
 private fun safeEnum(value: String?): String? = value?.trim()?.uppercase()?.takeIf(safeEnumValue::matches)
@@ -230,7 +220,6 @@ private fun safeReason(value: String?): String? = value?.trim()?.takeIf(safeReas
 private fun isSafeTraceId(value: String): Boolean = safeTraceId.matches(value)
 private fun isSafeResourceId(value: String): Boolean = safeResourceId.matches(value)
 private fun safeClass(value: String?): String? = value?.trim()?.takeIf(safeClassName::matches)
-private fun safeWeChatClass(value: String?): String? = value?.trim()?.takeIf(safeWeChatClassName::matches)
 
 private fun JSONArray?.toStringList(): List<String> {
     if (this == null) return emptyList()

@@ -80,16 +80,9 @@ object LobsterClient {
     fun reportUsage(context: Context, event: LobsterUsageEvent) {
         submit(context, event.status, event.details, LobsterDeliveryKind.REPORT) { app, sequence ->
             createReportBody(app, event.scene, event.status, event.summary, event.logLine, event.details, sequence,
-                LobsterEventTaxonomy(event.category, event.eventType, event.action)).apply {
-                if (event.category == LobsterLogCategory.FEEDBACK && event.action == "submit_user_report") {
-                    put("feedback_receipt_hash", LobsterFeedback.receiptHash(app))
-                }
-            }
+                LobsterEventTaxonomy(event.category, event.eventType, event.action))
         }
     }
-
-    internal fun feedbackProgress(context: Context): List<LobsterFeedback.Item> =
-        LobsterFeedback.load(context.applicationContext, endpoint)
 
     fun reportMetrics(context: Context, metrics: List<Pair<String, Long>>, traceId: String? = null) {
         if (metrics.isEmpty()) return
