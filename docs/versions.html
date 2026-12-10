@@ -76,8 +76,8 @@
       </div>
       <div class="versions-current" aria-label="当前版本信息">
         <span>当前稳定版</span>
-        <strong data-latest-version>v2.5.2</strong>
-        <time data-latest-date datetime="2026-11-30">2026.11.30</time>
+        <strong data-latest-version>v2.5.3</strong>
+        <time data-latest-date datetime="2026-12-11">2026.12.11</time>
         <a class="button button-primary" data-latest-download href="./app-release.apk" download="银杏.apk">下载当前版本</a>
       </div>
     </section>
@@ -85,7 +85,7 @@
     <section class="release-ledger" id="all-releases" aria-labelledby="release-ledger-title">
       <div class="release-ledger-head">
         <h2 id="release-ledger-title">发布记录</h2>
-        <p><span data-release-count>25</span> 个正式版本，每页显示 5 个。<span data-release-sync aria-live="polite">正在同步 GitHub 发布记录。</span></p>
+        <p><span data-release-count>26</span> 个正式版本，每页显示 5 个。<span data-release-sync aria-live="polite">正在同步 GitHub 发布记录。</span></p>
       </div>
 
       <ol class="release-list" data-release-list>
@@ -93,8 +93,30 @@
         <li>
           <article class="release-entry release-entry-current">
             <div class="release-meta">
-              <time datetime="2026-11-30">2026.11.30</time>
+              <time datetime="2026-12-11">2026.12.11</time>
               <span class="release-status">当前版本</span>
+            </div>
+            <div class="release-content">
+              <h3><span>v2.5.3</span> 五路线调度、设置恢复与首页优化</h3>
+              <p>针对优化推出较晚，以及 v2.5.2 给部分用户带来的不佳体验，我们致歉。收到反馈后，结合脱敏诊断日志和现场复现优化微信视频路线调度与结束返回；同时修复设置恢复崩溃，新增默认关闭的暂停播放及最低音量保护，并改善反馈、天气和法律阅读。</p>
+              <ul>
+                <li>五条独立入口，失败后安全换路并避免重复拨号</li>
+                <li>必要权限就绪时，发起视频后结束自动返回银杏</li>
+                <li>设置恢复不串用开关状态、不误写保存值</li>
+                <li>手动暂停已选播放器，独立设置三种最低音量</li>
+                <li>反馈逐条确认已读，天气滚动收起，法律阅读适配大字</li>
+              </ul>
+            </div>
+            <div class="release-actions">
+              <a class="release-download" href="./app-release.apk" download="银杏.apk">下载 APK</a>
+              <a href="./release/v2.5.3.md">完整说明</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="release-entry">
+            <div class="release-meta">
+              <time datetime="2026-11-30">2026.11.30</time>
             </div>
             <div class="release-content">
               <h3><span>v2.5.2</span> 反馈弹窗修复与微信通话优化</h3>
@@ -107,7 +129,7 @@
               </ul>
             </div>
             <div class="release-actions">
-              <a class="release-download" href="./app-release.apk" download="银杏.apk">下载 APK</a>
+              <a class="release-download" href="https://github.com/bjfwan/yinxing/releases/download/v2.5.2/app-release.apk">下载 APK</a>
               <a href="./release/v2.5.2.md">完整说明</a>
             </div>
           </article>
@@ -277,10 +299,10 @@
               <time datetime="2026-09-01">2026.09.01</time>
             </div>
             <div class="release-content">
-              <h3><span>v2.1.0</span> 六路线微信视频与品牌统一</h3>
-              <p>统一应用、通知、README 与官网图标，微信视频扩展为六条可组合路线，并支持逐页择短和故障自动换线。</p>
+              <h3><span>v2.1.0</span> 微信视频路线扩展与品牌统一</h3>
+              <p>统一应用、通知、README 与官网图标；该历史版本曾将微信视频扩展为六条可组合路线，并支持逐页择短和故障自动换线。现行开发版已移除历史记录拨打，仅保留五条路线，尚未完成同一构建的真实通话验收。</p>
               <ul>
-                <li>六条路线及四类故障换线完成 OPPO 真机验证</li>
+                <li>当时记录了六条路线及四类故障换线的 OPPO 真机验证，不代表现行五路验收</li>
                 <li>790 项单元测试、Lint、Release 构建和签名校验通过</li>
               </ul>
             </div>

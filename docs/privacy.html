@@ -2,139 +2,320 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="银杏隐私政策：说明银杏如何处理联系人、电话、位置、诊断信息及相关权限。" />
-  <meta name="theme-color" content="#ecefeb" />
+  <meta name="theme-color" content="#ecefeb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141915" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://yinxing.722688.xyz/privacy" />
   <title>隐私政策｜银杏</title>
   <link rel="icon" href="./favicon.ico?v=20260901" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=20260901" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20260901" />
   <link rel="manifest" href="./site.webmanifest?v=20260901" />
-  <link rel="stylesheet" href="./assets/css/style.css" />
-  <link rel="stylesheet" href="./assets/css/legal.css?v=20260828b" />
+  <link rel="stylesheet" href="./assets/css/legal.css?v=20261207b" />
 </head>
-<body>
+<body id="page-top">
   <a class="skip-link" href="#legal-content">跳到正文</a>
-  <header class="site-header legal-header">
+  <header class="legal-header">
     <a class="brand" href="./index.html" aria-label="返回银杏首页">
-      <img class="brand-logo" src="./icon.png?v=20260901" width="44" height="44" alt="" />
-      <span><strong>银杏</strong><small>让手机更简单</small></span>
+      <img class="brand-logo" src="./icon.png?v=20260901" width="36" height="36" alt="" />
+      <strong>银杏</strong>
     </a>
-    <a class="legal-back" href="./index.html">返回首页</a>
+    <a class="legal-back" href="./index.html">返回官网<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
   </header>
 
-  <main class="legal-main" id="legal-content">
+  <main class="legal-main">
     <div class="legal-hero">
-      <h1>隐私政策</h1>
-      <p class="legal-meta">更新及生效日期：<time datetime="2026-11-30">2026 年 11 月 30 日</time></p>
-      <p class="legal-lead">这份政策说明银杏处理哪些信息、为什么处理，以及你如何管理这些信息。银杏不要求注册账号，不提供广告，也不出售个人信息。</p>
+      <div class="legal-hero-copy">
+        <p class="legal-eyebrow">隐私与使用</p>
+        <h1>隐私政策</h1>
+        <p class="legal-lead">这份政策说明银杏处理哪些信息、为什么处理，以及你如何管理这些信息。银杏不要求注册账号，不提供广告，也不出售个人信息。</p>
+      </div>
+      <dl class="legal-meta" aria-label="文档日期">
+        <div><dt>首次生效</dt><dd><time data-legal-effective datetime="2026-08-28">2026 年 8 月 28 日</time></dd></div>
+        <div><dt>最近更新</dt><dd><time data-legal-updated datetime="2026-12-10">2026 年 12 月 10 日</time></dd></div>
+      </dl>
     </div>
 
+    <nav class="legal-documents" aria-label="法律文档">
+      <a href="./privacy.html" aria-current="page">隐私政策</a>
+      <a href="./terms.html">服务条款</a>
+    </nav>
+
     <div class="legal-layout">
-      <nav class="legal-nav" aria-label="本页导航">
-        <strong>本页导航</strong>
-        <a href="#identity">我们是谁</a>
-        <a href="#information">处理的信息</a>
-        <a href="#permissions">权限使用</a>
-        <a href="#third-parties">第三方服务</a>
-        <a href="#retention">保存与删除</a>
-        <a href="#protection">信息保护</a>
-        <a href="#special-groups">长辈与他人信息</a>
-        <a href="#contact">更新与联系</a>
-      </nav>
-
-      <article class="legal-card">
-      <section id="identity">
-        <h2>1. 我们是谁</h2>
-        <p>银杏是一款免费的 Android 长辈桌面，由银杏项目维护者提供和维护。个人信息相关问题可发送邮件至 <!--email_off--><a class="legal-contact" href="mailto:yinxing@722688.xyz">yinxing@722688.xyz</a><!--/email_off-->。</p>
-      </section>
-
-      <section id="information">
-        <h2>2. 我们处理的信息</h2>
-        <div class="legal-table-wrap">
-          <table class="legal-table">
-            <thead><tr><th>功能</th><th>可能处理的信息</th><th>用途与方式</th><th>保存位置</th></tr></thead>
-            <tbody>
-              <tr><td>电话与联系人</td><td>联系人姓名、电话号码、头像、通话状态及必要的通话记录信息</td><td>展示常用联系人、发起电话、识别来电和实现用户开启的自动接听</td><td>主要保存在设备本地</td></tr>
-              <tr><td>微信视频辅助</td><td>用户配置的视频联系人；微信界面中的控件文字、结构和操作状态</td><td>在用户主动发起视频通话时，通过无障碍服务查找并操作对应控件</td><td>联系人和配置保存在设备本地；界面内容仅在执行过程中实时处理</td></tr>
-              <tr><td>微信来电自动接听</td><td>微信应用来电通知中的标题、通话类型、操作按钮和打开入口；微信通话界面中接听、拒绝、免提、挂断等控件的文字与状态；当前通话音频模式及屏幕、锁屏状态</td><td>在用户开启“微信来电自动接听”后，判断是否为一对一的微信视频或语音来电，自动接听并尝试打开免提、把通话音量调到最大；通话结束后按用户设置返回银杏首页。只处理微信应用的通知，其他应用的通知不读取、不保存</td><td>通知和界面内容仅在设备内存中实时处理；联系人姓名仅用于与来电面板核对，不保存、不上传；不保存或上传号码、通知原文、聊天内容、截图、录音</td></tr>
-              <tr><td>微信视频示教</td><td>控件类名、资源 ID、固定语义标签、相对位置、页面类名和状态指纹，以及设备型号、Android 与微信版本、路线结果和回放状态</td><td>在用户主动演示时生成当前设备的本地适配路线；用户同意上传时，供维护者汇总、复现和人工适配。示教数据不包含联系人姓名、搜索文字、聊天内容、头像、图片、截图、录音或视频</td><td>路线保存在设备本地；勾选上传后，脱敏演示数据由银杏日志服务处理，不会自动下发或跨设备共享</td></tr>
-              <tr><td>天气</td><td>手动填写的城市，或经授权取得的大致位置及坐标；开启“定位数据贡献”时，还包括定位成功时设备看到的公共 WiFi 与基站标识</td><td>查询城市、当前位置和天气预报，保存近期天气缓存；定位数据贡献用于向公共定位数据库匿名提交观测，改进定位精度</td><td>城市和缓存保存在设备本地；查询参数发送给天气服务；贡献数据提交给公共定位库（beaconDB），数据进入公共领域</td></tr>
-              <tr><td>跌倒检测</td><td>加速度传感器读数、紧急联系人号码、检测及拨号状态</td><td>在用户开启功能后判断疑似跌倒，并按用户设置发起紧急联系</td><td>紧急联系人和功能设置保存在设备本地；传感器读数实时处理</td></tr>
-              <tr><td>应用与设置</td><td>已安装应用的基本信息、首页排列、显示、权限确认及其他应用设置</td><td>生成桌面入口并记住用户选择</td><td>设备本地</td></tr>
-              <tr><td>诊断与反馈</td><td>随机安装标识、时间、应用版本、设备型号和系统、屏幕与内存等设备状态、功能使用与性能事件（包括微信来电自动接听是否接通、卡在哪一步、免提结果，以及通话结束返回首页是否被系统拦截）、崩溃或卡顿信息、脱敏诊断日志，以及用户主动填写的反馈</td><td>定位故障、判断兼容性和改进稳定性；网络不可用时最多在本地暂存 50 条待发送报告</td><td>待发送报告保存在设备本地；发送后由项目日志服务处理。诊断日志上报由用户自主选择，可在“设置 → 高级设置 → 诊断日志上报”中随时开启或关闭；关闭后不再向服务器发送诊断日志</td></tr>
-              <tr><td>版本更新</td><td>当前应用版本、网络地址等建立网络连接所需信息</td><td>检查是否存在新版本</td><td>通常不在设备上单独长期保存</td></tr>
-            </tbody>
-          </table>
+      <nav class="legal-nav" aria-label="本页导航" id="legal-directory" tabindex="-1">
+        <div class="legal-directory-heading">
+          <h2>章节目录 <span>共 8 节</span></h2>
+          <a class="legal-directory-close" href="#legal-reader-tools">收起目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></a>
         </div>
-        <p>系统电话诊断仅记录随机通话会话标识、自动接听判定及未执行原因、手动或自动操作方式、指令发送与系统确认结果、页面状态和阶段耗时，不包含联系人姓名、电话号码、通话内容或录音。正常通话以开始记录和结束汇总为主，异常限量记录；上传服从“诊断日志上报”开关，关闭或断网不影响本机接听和挂断。</p>
-        <p>微信来电自动接听只读取微信应用的通知和当前通话界面，用于判断是否为一对一音视频来电并执行接听；联系人姓名只在内存中用于与来电面板核对，不保存、不上传。开启“诊断日志上报”时，可能上报脱敏结果（是否接通、卡在哪一步、是否成功打开免提、通话结束返回首页是否被系统拦截），以及应用版本、设备型号、系统与微信版本等排查所需信息，不包含联系人姓名、电话号码、聊天内容、通知原文、截图或录音。上传服从“诊断日志上报”开关，关闭后本机接听和挂断不受影响。</p>
-        <p>自银杏 2.5.2 起，项目日志服务会随主动提交的反馈保存处理状态和本机随机查询凭据的摘要。查询凭据保存在本机、不参与系统备份；用户打开「我的反馈」时，应用使用该凭据向服务查询本机的近期反馈和处理状态，不使用账号或设备号码。旧版提交的反馈没有这一凭据，不能在新版 App 中追溯。关闭诊断日志上报后，应用不发送新反馈也不联网查询其状态。</p>
-        <p class="legal-note"><strong>说明：</strong>银杏不要求提供身份证、银行卡或账号密码。请勿在问题反馈中填写姓名、手机号等与排查无关的信息。</p>
-      </section>
+        <a class="legal-updates-link" href="#document-updates">本次更新与修改对照<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+        <ol>
+          <li><a href="#identity"><span aria-hidden="true">01</span>我们是谁</a></li>
+          <li><a href="#information"><span aria-hidden="true">02</span>处理的信息</a></li>
+          <li><a href="#permissions"><span aria-hidden="true">03</span>权限使用</a></li>
+          <li><a href="#third-parties"><span aria-hidden="true">04</span>第三方服务</a></li>
+          <li><a href="#retention"><span aria-hidden="true">05</span>保存与删除</a></li>
+          <li><a href="#protection"><span aria-hidden="true">06</span>信息保护</a></li>
+          <li><a href="#special-groups"><span aria-hidden="true">07</span>长辈与他人信息</a></li>
+          <li><a href="#contact"><span aria-hidden="true">08</span>更新与联系</a></li>
+        </ol>
+      </nav>
+      <a class="legal-directory-backdrop" href="#legal-reader-tools" tabindex="-1" aria-label="收起章节目录"></a>
 
-      <section id="permissions">
-        <h2>3. 权限如何使用</h2>
-        <ul>
-          <li><strong>电话、联系人、通话记录：</strong>用于拨号、展示联系人、识别来电和自动接听。拒绝后，相关电话功能不可用，但其他基本功能仍可使用。</li>
-          <li><strong>位置：</strong>仅在使用“当前位置天气”时获取大致位置；开启“定位数据贡献”时还会读取附近 WiFi 与基站标识用于公共定位库查询与匿名上报。可改为手动选择城市。</li>
-          <li><strong>无障碍服务：</strong>用于用户主动配置的微信视频辅助操作、微信视频示教，以及用户开启的微信来电自动接听（识别接听、拒绝、免提、挂断等控件，并在通话结束后返回银杏首页）。该权限能够读取屏幕控件并执行手势，属于高敏感权限，可随时在系统设置中关闭。</li>
-          <li><strong>通知使用权：</strong>用于识别微信来电通知并触发自动接听；只处理微信应用的通知，其他应用的通知不读取、不保存，可在系统设置中随时关闭。</li>
-          <li><strong>通知、悬浮窗、后台运行和开机启动：</strong>用于显示来电、跌倒检测和视频通话状态，并提高用户开启功能后的持续运行能力。</li>
-          <li><strong>传感器：</strong>仅在跌倒检测开启后使用加速度数据进行本机实时判断。</li>
-          <li><strong>文件访问：</strong>用于选择或保存联系人头像、导出用户主动生成的诊断文件，以及完成相关文件操作。</li>
-        </ul>
-        <p>银杏按具体功能申请权限，不会因为你拒绝非必要权限而阻止使用无关功能。你可以随时在 Android 系统设置中撤回授权。</p>
-      </section>
+      <article class="legal-card" id="legal-content" tabindex="-1" aria-label="隐私政策正文">
+        <aside class="legal-updates" id="document-updates" tabindex="-1" aria-labelledby="updates-title">
+          <div class="legal-update-heading"><h2 id="updates-title">本次更新</h2><time datetime="2026-12-10">2026 年 12 月 10 日</time></div>
+          <p>首次生效日期保持不变。本次核对并澄清以下说明：</p>
+          <ul class="legal-update-list">
+            <li><a href="#information">暂停播放与声音保护</a>：补充默认关闭、媒体会话授权、本地处理及音量规则；不读取其他应用通知正文，不上传媒体会话列表。</li>
+            <li><a href="#permissions">位置权限</a>与<a href="#third-parties">第三方定位</a>：区分定位查询与数据贡献，说明可能并行发起的请求。</li>
+            <li><a href="#information">诊断与反馈</a>、<a href="#retention">保存与删除</a>：说明上报默认开启、可随时关闭，并补充队列清理和反馈查询凭据的影响。</li>
+            <li><a href="#contact">政策更新</a>：保留更新摘要和修改对照，说明阅读页面与授权的区别。</li>
+          </ul>
+          <details class="legal-revisions">
+            <summary>查看修改对照<span>与上次页面正文比较</span></summary>
+            <div class="legal-revision-body">
+              <p class="legal-history-note">旧文仅供对照；以下为主要修改节选，完整内容见各节正文。</p>
+              <div class="legal-comparison">
+                <h3>媒体会话与通话音量</h3>
+                <p class="legal-before"><span>原文节选</span><del>自动接听并尝试打开免提、把通话音量调到最大；只处理微信应用的通知。</del></p>
+                <p><span class="legal-after-label">现行说明</span>来电功能仍只处理微信通知；用户另行开启暂停播放后，复用通知使用权访问媒体会话，列表仅在本机处理。通话音量按声音保护和原通话声音辅助设置处理，免提独立控制。</p>
+              </div>
+              <div class="legal-comparison">
+                <h3>日期分开记录</h3>
+                <p class="legal-before"><span>原文</span><del>更新及生效日期 2026 年 11 月 30 日</del></p>
+                <p><span class="legal-after-label">现行说明</span>首次生效：2026 年 8 月 28 日；最近更新：2026 年 12 月 10 日。</p>
+              </div>
+              <div class="legal-comparison">
+                <h3>定位查询与贡献分别说明</h3>
+                <p class="legal-before"><span>原文节选</span><del>仅在使用“当前位置天气”时获取大致位置；开启“定位数据贡献”时还会读取附近 WiFi 与基站标识用于公共定位库查询与匿名上报。</del></p>
+                <p><span class="legal-after-label">现行说明</span>定位查询可能使用附近 WiFi 接入点与基站信息；关闭数据贡献只停止贡献上报，不会关闭定位查询。查询请求可能与系统定位、IP 定位并行发起。</p>
+              </div>
+              <div class="legal-comparison">
+                <h3>诊断上报的默认状态</h3>
+                <p class="legal-before"><span>原文节选</span><del>诊断日志上报由用户自主选择，可在“设置 → 高级设置 → 诊断日志上报”中随时开启或关闭；关闭后不再向服务器发送诊断日志</del></p>
+                <p><span class="legal-after-label">现行说明</span>当前版本诊断日志上报默认开启，可在同一设置入口随时关闭或重新开启。关闭后停止后续发送并清理待发送队列。</p>
+              </div>
+              <div class="legal-comparison">
+                <h3>待发送报告的保存与清理</h3>
+                <p class="legal-before"><span>原文</span><del>待发送的诊断报告发送成功后会从本地队列移除；队列最多保留 50 条，超过后自动覆盖较早内容。</del></p>
+                <p><span class="legal-after-label">现行说明</span>队列最多保留 50 条并受总容量限制；超限时优先移除较低优先级的旧记录。关闭上报会停止后续发送并清理待发送队列，已被服务器接收的数据需另行申请删除。</p>
+              </div>
+              <div class="legal-comparison">
+                <h3>反馈查询凭据丢失后的影响</h3>
+                <p class="legal-before"><span>原文节选</span><del>查询凭据保存在本机、不参与系统备份</del></p>
+                <p><span class="legal-after-label">补充说明</span>清除应用数据、卸载应用或换设备后，原查询凭据不会恢复，App 无法继续查询原设备提交的反馈；这不会自动删除服务器已收到的反馈。</p>
+              </div>
+              <div class="legal-comparison">
+                <h3>更新说明持续可查</h3>
+                <p class="legal-before"><span>原文节选</span><del>功能或信息处理方式发生重要变化时，我们会更新本政策，并通过应用、网站或版本说明提示。</del></p>
+                <p><span class="legal-after-label">补充说明</span>首次生效日期固定，最近更新时间随修订调整；更新摘要和修改对照保留在页面中。打开页面或收起对照不代表授予新的信息处理权限。</p>
+              </div>
+            </div>
+          </details>
+        </aside>
 
-      <section id="third-parties">
-        <h2>4. 联网与第三方服务</h2>
-        <p>银杏没有广告或商业统计 SDK。以下联网服务只在对应功能中使用：</p>
-        <ul>
-          <li><strong>Open-Meteo：</strong>接收城市名称或坐标，用于城市查询和天气预报。其服务器可能位于中国大陆境外；不同意时请勿使用天气功能。</li>
-          <li><strong>BigDataCloud 逆地理：</strong>在系统地理编码不可用时接收坐标，用于把位置换算成城市名称。</li>
-          <li><strong>beaconDB 公共定位库：</strong>系统定位不可用时，接收设备附近的 WiFi 与基站标识用于换算大致位置；开启“定位数据贡献”后，应用也会把真实定位成功时看到的公共 WiFi/基站标识连同位置匿名提交给它，提交的数据进入公共领域。该功能默认开启，可在“设置 → 高级设置 → 定位数据贡献”中随时关闭，关闭不影响天气功能。</li>
-          <li><strong>IP 定位服务（ipwho.is / api.ip.sb）：</strong>其他定位方式均不可用时，仅依据网络出口 IP 估算到城市级位置，不发送其他信息。</li>
-          <li><strong>系统地理编码服务：</strong>取得当前位置城市名称时，Android 系统可能根据设备厂商配置调用其地理编码服务。</li>
-          <li><strong>银杏日志服务（log.722688.xyz）：</strong>接收前述诊断与反馈信息，以及用户选择上传的脱敏微信视频示教数据，用于项目维护、兼容性汇总和故障排查。</li>
-          <li><strong>银杏下载站与 GitHub：</strong>仅在检查更新、打开网站、源码或下载页面时访问；访问后适用对应网站的规则。</li>
-        </ul>
-        <p>网络连接会向服务提供方传递 IP 地址等建立连接所必需的信息。银杏不会把联系人姓名、电话号码或微信界面内容主动发送给天气服务。</p>
-      </section>
+        <section id="identity" tabindex="-1">
+          <h2>1. 我们是谁</h2>
+          <p>银杏是一款免费的 Android 长辈桌面，由银杏项目维护者提供和维护。个人信息相关问题可发送邮件至 <!--email_off--><a class="legal-contact" href="mailto:yinxing@722688.xyz">yinxing@722688.xyz</a><!--/email_off-->。</p>
+        </section>
 
-      <section id="retention">
-        <h2>5. 保存期限与删除</h2>
-        <ul>
-          <li>设备本地的联系人、头像、紧急联系人、天气缓存、设置和微信视频示教路线，一般保存到你在应用中重置相关规则、清除应用数据或卸载应用。启用系统云备份时，部分本地数据可能由 Android 备份服务按系统设置处理。</li>
-          <li>待发送的诊断报告发送成功后会从本地队列移除；队列最多保留 50 条，超过后自动覆盖较早内容。</li>
-          <li>日志服务按服务端接收时间执行定期清理：普通日志保存 30 天，异常日志和原始性能指标保存 90 天。法律另有要求或处理争议确有必要时，可能在必要范围内延长保存。</li>
-        </ul>
-        <p>你可以清除应用数据或卸载应用来删除本地信息，可以在“设置 → 高级设置 → 诊断日志上报”中自主关闭或重新开启诊断日志上传，也可以在每次示教开始前取消上传。需要查询、更正、复制或删除已经发送到日志服务的信息，或撤回上传同意，可通过联系邮箱提出请求。为了定位随机安装标识，我们可能需要你提供应用内导出的诊断信息。</p>
-      </section>
+        <section id="information" tabindex="-1">
+          <h2>2. 我们处理的信息 <a class="legal-change-label" href="#document-updates">本次修订</a></h2>
+          <p class="legal-hint">点开功能名称，查看处理的信息、用途和保存位置。</p>
+          <div class="legal-data-list">
+            <details class="legal-disclosure">
+              <summary><span class="disclosure-label"><span class="disclosure-title">电话与联系人</span><span class="disclosure-description">联系人、拨号与来电识别</span></span><span class="disclosure-action" aria-hidden="true"><span class="disclosure-open">展开</span><span class="disclosure-close">收起</span></span></summary>
+              <dl>
+                <dt>处理的信息</dt>
+                <dd>联系人姓名、电话号码、头像、通话状态及必要的通话记录信息</dd>
+                <dt>用途与方式</dt>
+                <dd>展示常用联系人、发起电话、识别来电和实现用户开启的自动接听</dd>
+                <dt>保存位置</dt>
+                <dd>主要保存在设备本地</dd>
+              </dl>
+            </details>
+            <details class="legal-disclosure">
+              <summary><span class="disclosure-label"><span class="disclosure-title">微信视频辅助</span><span class="disclosure-description">联系人配置与界面辅助操作</span></span><span class="disclosure-action" aria-hidden="true"><span class="disclosure-open">展开</span><span class="disclosure-close">收起</span></span></summary>
+              <dl>
+                <dt>处理的信息</dt>
+                <dd>用户配置的视频联系人；微信界面中的控件文字、结构和操作状态</dd>
+                <dt>用途与方式</dt>
+                <dd>在用户主动发起视频通话时，通过无障碍服务查找并操作对应控件</dd>
+                <dt>保存位置</dt>
+                <dd>联系人和配置保存在设备本地；界面内容仅在执行过程中实时处理</dd>
+              </dl>
+            </details>
+            <details class="legal-disclosure">
+              <summary><span class="disclosure-label"><span class="disclosure-title">微信来电自动接听</span><span class="disclosure-description">来电通知与通话状态</span></span><span class="disclosure-action" aria-hidden="true"><span class="disclosure-open">展开</span><span class="disclosure-close">收起</span></span></summary>
+              <dl>
+                <dt>处理的信息</dt>
+                <dd>微信应用来电通知中的标题、通话类型、操作按钮和打开入口；微信通话界面中接听、拒绝、免提、挂断等控件的文字与状态；当前通话音频模式及屏幕、锁屏状态</dd>
+                <dt>用途与方式</dt>
+                <dd>在用户开启“微信来电自动接听”后，判断是否为一对一的微信视频或语音来电并自动接听；通话声音按用户的声音保护与通话声音辅助设置处理，免提独立控制；通话结束后按用户设置返回银杏首页。此来电功能只处理微信应用的通知，其他应用的通知正文不读取、不保存</dd>
+                <dt>保存位置</dt>
+                <dd>通知和界面内容仅在设备内存中实时处理；联系人姓名仅用于与来电面板核对，不保存、不上传；不保存或上传号码、通知原文、聊天内容、截图、录音</dd>
+              </dl>
+            </details>
+            <details class="legal-disclosure">
+              <summary><span class="disclosure-label"><span class="disclosure-title">暂停播放与声音保护</span><span class="disclosure-description">可选媒体会话与本地音量设置</span></span><span class="disclosure-action" aria-hidden="true"><span class="disclosure-open">展开</span><span class="disclosure-close">收起</span></span></summary>
+              <dl>
+                <dt>处理的信息</dt>
+                <dd>系统提供的活动媒体会话、对应应用标识、播放状态、暂停能力，以及本机音量、输出设备状态和用户保存的应用名单、最低音量规则</dd>
+                <dt>用途与方式</dt>
+                <dd>“暂停播放”与“声音保护”默认关闭。用户开启并点按首页暂停入口时，只向自己选定且支持暂停的播放会话发送请求，再读取状态确认结果；不自动暂停、不结束应用进程。媒体会话访问复用通知使用权，不读取其他应用的通知正文、播放内容或录音。声音保护只在首页和已有来电、通话触发点按设置提高至最低音量，不持续锁定音量；耳机等外接输出、静音或勿扰等不适合场景保守停手</dd>
+                <dt>保存位置</dt>
+                <dd>应用选择、规则与临时暂停状态仅保存在本机；媒体会话列表、播放内容和应用名单不上传。通知使用权可随时在系统设置撤回，撤回后相关功能不可用</dd>
+              </dl>
+            </details>
+            <details class="legal-disclosure">
+              <summary><span class="disclosure-label"><span class="disclosure-title">微信视频示教</span><span class="disclosure-description">本地路线与可选匿名上传</span></span><span class="disclosure-action" aria-hidden="true"><span class="disclosure-open">展开</span><span class="disclosure-close">收起</span></span></summary>
+              <dl>
+                <dt>处理的信息</dt>
+                <dd>控件类名、资源 ID、固定语义标签、相对位置、页面类名和状态指纹，以及设备型号、Android 与微信版本、路线结果和回放状态</dd>
+                <dt>用途与方式</dt>
+                <dd>在用户主动演示时生成当前设备的本地适配路线；用户同意上传时，供维护者汇总、复现和人工适配。示教数据不包含联系人姓名、搜索文字、聊天内容、头像、图片、截图、录音或视频</dd>
+                <dt>保存位置</dt>
+                <dd>路线保存在设备本地；勾选上传后，脱敏演示数据由银杏日志服务处理，不会自动下发或跨设备共享</dd>
+              </dl>
+            </details>
+            <details class="legal-disclosure">
+              <summary><span class="disclosure-label"><span class="disclosure-title">天气</span><span class="disclosure-description">城市、位置与天气缓存</span></span><span class="disclosure-action" aria-hidden="true"><span class="disclosure-open">展开</span><span class="disclosure-close">收起</span></span></summary>
+              <dl>
+                <dt>处理的信息</dt>
+                <dd>手动填写的城市，或经授权取得的位置坐标，精度取决于系统授权与定位来源；定位查询可能使用附近 WiFi 接入点标识（BSSID）、信号强度和基站标识。开启“定位数据贡献”时，还会提交真实定位得到的坐标、精度、时间及附近 WiFi 与基站观测</dd>
+                <dt>用途与方式</dt>
+                <dd>查询城市、当前位置和天气预报，保存近期天气缓存；定位数据贡献用于向公共定位数据库提交观测，改进定位精度。定位查询与贡献上报是独立用途，关闭贡献不会关闭定位查询</dd>
+                <dt>保存位置</dt>
+                <dd>城市和缓存保存在设备本地；查询参数发送给相应天气或定位服务；贡献数据提交给公共定位库（beaconDB），数据进入公共领域</dd>
+              </dl>
+            </details>
+            <details class="legal-disclosure">
+              <summary><span class="disclosure-label"><span class="disclosure-title">跌倒检测</span><span class="disclosure-description">传感器与紧急联系人</span></span><span class="disclosure-action" aria-hidden="true"><span class="disclosure-open">展开</span><span class="disclosure-close">收起</span></span></summary>
+              <dl>
+                <dt>处理的信息</dt>
+                <dd>加速度传感器读数、紧急联系人号码、检测及拨号状态</dd>
+                <dt>用途与方式</dt>
+                <dd>在用户开启功能后判断疑似跌倒，并按用户设置发起紧急联系</dd>
+                <dt>保存位置</dt>
+                <dd>紧急联系人和功能设置保存在设备本地；传感器读数实时处理</dd>
+              </dl>
+            </details>
+            <details class="legal-disclosure">
+              <summary><span class="disclosure-label"><span class="disclosure-title">应用与设置</span><span class="disclosure-description">桌面入口与个人设置</span></span><span class="disclosure-action" aria-hidden="true"><span class="disclosure-open">展开</span><span class="disclosure-close">收起</span></span></summary>
+              <dl>
+                <dt>处理的信息</dt>
+                <dd>已安装应用的基本信息、首页排列、显示、权限确认及其他应用设置</dd>
+                <dt>用途与方式</dt>
+                <dd>生成桌面入口并记住用户选择</dd>
+                <dt>保存位置</dt>
+                <dd>设备本地</dd>
+              </dl>
+            </details>
+            <details class="legal-disclosure">
+              <summary><span class="disclosure-label"><span class="disclosure-title">诊断与反馈</span><span class="disclosure-description">故障排查与反馈处理</span></span><span class="disclosure-action" aria-hidden="true"><span class="disclosure-open">展开</span><span class="disclosure-close">收起</span></span></summary>
+              <dl>
+                <dt>处理的信息</dt>
+                <dd>随机安装标识、时间、应用版本、设备型号和系统、屏幕与内存等设备状态、功能使用与性能事件（包括微信来电自动接听是否接通、卡在哪一步、免提结果，以及通话结束返回首页是否被系统拦截）、崩溃或卡顿信息、脱敏诊断日志，以及用户主动填写的反馈</dd>
+                <dt>用途与方式</dt>
+                <dd>定位故障、判断兼容性和改进稳定性；网络不可用时最多在本地暂存 50 条待发送报告</dd>
+                <dt>保存位置</dt>
+                <dd>待发送报告保存在设备本地、不参与系统备份；发送后由项目日志服务处理。当前版本诊断日志上报默认开启，你可以在“设置 → 高级设置 → 诊断日志上报”中随时关闭或重新开启；关闭后停止后续发送，并清理本地待发送队列。已被服务器接收的信息按第 5 节说明保存或申请删除</dd>
+              </dl>
+            </details>
+            <details class="legal-disclosure">
+              <summary><span class="disclosure-label"><span class="disclosure-title">版本更新</span><span class="disclosure-description">检查新版本</span></span><span class="disclosure-action" aria-hidden="true"><span class="disclosure-open">展开</span><span class="disclosure-close">收起</span></span></summary>
+              <dl>
+                <dt>处理的信息</dt>
+                <dd>当前应用版本、网络地址等建立网络连接所需信息</dd>
+                <dt>用途与方式</dt>
+                <dd>检查是否存在新版本</dd>
+                <dt>保存位置</dt>
+                <dd>通常不在设备上单独长期保存</dd>
+              </dl>
+            </details>
+          </div>
+          <p>系统电话诊断仅记录随机通话会话标识、自动接听判定及未执行原因、手动或自动操作方式、指令发送与系统确认结果、页面状态和阶段耗时，不包含联系人姓名、电话号码、通话内容或录音。正常通话以开始记录和结束汇总为主，异常限量记录；上传服从“诊断日志上报”开关，关闭或断网不影响本机接听和挂断。</p>
+          <p>微信来电自动接听只读取微信应用的通知和当前通话界面，用于判断是否为一对一音视频来电并执行接听；联系人姓名只在内存中用于与来电面板核对，不保存、不上传。开启“诊断日志上报”时，可能上报脱敏结果（是否接通、卡在哪一步、是否成功打开免提、通话结束返回首页是否被系统拦截），以及应用版本、设备型号、系统与微信版本等排查所需信息，不包含联系人姓名、电话号码、聊天内容、通知原文、截图或录音。上传服从“诊断日志上报”开关，关闭后本机接听和挂断不受影响。</p>
+          <p>自银杏 2.5.2 起，项目日志服务会随主动提交的反馈保存处理状态和本机随机查询凭据的摘要。查询凭据保存在本机、不参与系统备份；用户打开「我的反馈」时，应用使用该凭据向服务查询本机的近期反馈和处理状态，不使用账号或设备号码。旧版提交的反馈没有这一凭据，不能在新版 App 中追溯。关闭诊断日志上报后，应用不发送新反馈也不联网查询其状态。</p>
+          <p>清除应用数据、卸载应用或换设备后，原查询凭据不会恢复，App 无法继续查询原设备提交的反馈；这不会自动删除服务器已收到的反馈。需要申请删除时，可按第 5 节的方式联系维护者。</p>
+          <p class="legal-note"><strong>说明：</strong>银杏不要求提供身份证、银行卡或账号密码。请勿在问题反馈中填写姓名、手机号等与排查无关的信息。</p>
+        </section>
 
-      <section id="protection">
-        <h2>6. 信息保护</h2>
-        <p>我们采取 HTTPS 传输、随机安装标识、敏感字段脱敏、本地私有存储和最小权限等措施保护信息。互联网传输和软件运行无法保证绝对安全；发生可能影响个人权益的安全事件时，我们会依法采取补救和告知措施。</p>
-      </section>
+        <section id="permissions" tabindex="-1">
+          <h2>3. 权限如何使用 <a class="legal-change-label" href="#document-updates">本次修订</a></h2>
+          <ul>
+            <li><strong>电话、联系人、通话记录：</strong>用于拨号、展示联系人、识别来电和自动接听。拒绝后，相关电话功能不可用，但其他基本功能仍可使用。</li>
+            <li><strong>位置：</strong>用于“当前位置天气”。根据系统授权与定位来源，可能获取较精确的坐标，也可能使用附近 WiFi 接入点与基站信息查询位置。“定位数据贡献”开启时，会提交真实定位结果及附近无线观测；关闭贡献只停止贡献上报，不会关闭定位查询。不使用当前位置时，可手动选择城市。</li>
+            <li><strong>无障碍服务：</strong>用于用户主动配置的微信视频辅助操作、微信视频示教，以及用户开启的微信来电自动接听（识别接听、拒绝、免提、挂断等控件，并在通话结束后返回银杏首页）。该权限能够读取屏幕控件并执行手势，属于高敏感权限，可随时在系统设置中关闭。</li>
+            <li><strong>通知使用权：</strong>用于识别微信来电通知并触发自动接听；用户另行开启“暂停播放”时，也用于读取系统提供的活动媒体会话并暂停已选应用。不读取或保存其他应用的通知正文，不上传媒体会话列表，可在系统设置中随时关闭；两项功能共用此系统授权，各自功能开关独立。</li>
+            <li><strong>通知、悬浮窗、后台运行和开机启动：</strong>用于显示来电、跌倒检测和视频通话状态，并提高用户开启功能后的持续运行能力。</li>
+            <li><strong>传感器：</strong>仅在跌倒检测开启后使用加速度数据进行本机实时判断。</li>
+            <li><strong>文件访问：</strong>用于选择或保存联系人头像、导出用户主动生成的诊断文件，以及完成相关文件操作。</li>
+          </ul>
+          <p>银杏按具体功能申请权限，不会因为你拒绝非必要权限而阻止使用无关功能。你可以随时在 Android 系统设置中撤回授权。</p>
+        </section>
 
-      <section id="special-groups">
-        <h2>7. 长辈、未成年人及他人信息</h2>
-        <p>银杏主要面向长辈及协助配置手机的家属。家属添加联系人、开启自动接听或设置紧急联系人前，应确认已获得设备使用者和相关联系人的同意。未成年人应在监护人指导下使用本应用。</p>
-      </section>
+        <section id="third-parties" tabindex="-1">
+          <h2>4. 联网与第三方服务 <a class="legal-change-label" href="#document-updates">本次修订</a></h2>
+          <p>银杏没有广告或商业统计 SDK。以下联网服务只在对应功能中使用：</p>
+          <ul>
+            <li><strong>Open-Meteo：</strong>接收城市名称或坐标，用于城市查询和天气预报。其服务器可能位于中国大陆境外；不同意时请勿使用天气功能。</li>
+            <li><strong>BigDataCloud 逆地理：</strong>在系统地理编码不可用时接收坐标，用于把位置换算成城市名称。</li>
+            <li><strong>beaconDB 公共定位库：</strong>定位查询接收设备附近的 WiFi 接入点标识、信号强度与基站标识，换算位置；请求可能与系统定位、IP 定位并行发起。另一个独立用途是“定位数据贡献”：开启后，会提交真实定位成功时的坐标、精度、时间及附近 WiFi 与基站观测，数据进入公共领域。贡献默认开启，可在“设置 → 高级设置 → 定位数据贡献”中随时关闭；关闭只停止贡献上报，不会关闭定位查询。贡献内容不含联系人、账号或手机自身的设备标识，但无线接入点和基站标识与其位置仍会提交给 beaconDB。</li>
+            <li><strong>IP 定位服务（ipwho.is / api.ip.sb）：</strong>依据网络出口 IP 估算城市和位置，作为定位结果的备用来源；请求可能在其他定位结果返回前发起，不表示一定会采用 IP 定位结果。</li>
+            <li><strong>系统地理编码服务：</strong>取得当前位置城市名称时，Android 系统可能根据设备厂商配置调用其地理编码服务。</li>
+            <li><strong>银杏日志服务（log.722688.xyz）：</strong>接收前述诊断与反馈信息，以及用户选择上传的脱敏微信视频示教数据，用于项目维护、兼容性汇总和故障排查。</li>
+            <li><strong>银杏下载站与 GitHub：</strong>仅在检查更新、打开网站、源码或下载页面时访问；访问后适用对应网站的规则。</li>
+          </ul>
+          <p>网络连接会向服务提供方传递 IP 地址等建立连接所必需的信息。银杏不会把联系人姓名、电话号码或微信界面内容主动发送给天气服务。</p>
+        </section>
 
-      <section id="contact">
-        <h2>8. 政策更新与联系我们</h2>
-        <p>功能或信息处理方式发生重要变化时，我们会更新本政策，并通过应用、网站或版本说明提示。重大变化需要重新征得同意的，我们会依法另行处理。</p>
-        <p>联系邮箱：<!--email_off--><a class="legal-contact" href="mailto:yinxing@722688.xyz">yinxing@722688.xyz</a><!--/email_off--></p>
-      </section>
+        <section id="retention" tabindex="-1">
+          <h2>5. 保存期限与删除 <a class="legal-change-label" href="#document-updates">本次修订</a></h2>
+          <ul>
+            <li>设备本地的联系人、头像、紧急联系人、天气缓存、设置和微信视频示教路线，一般保存到你在应用中重置相关规则、清除应用数据或卸载应用。启用系统云备份时，部分本地数据可能由 Android 备份服务按系统设置处理。</li>
+            <li>待发送的诊断报告发送成功后会从本地队列移除；队列最多保留 50 条，并受总容量限制，单条内容过大时不会入队。超限时优先移除较低优先级的旧记录。待发送队列和反馈查询凭据不参与系统备份；关闭诊断日志上报后停止后续发送，并清理待发送队列。</li>
+            <li>日志服务按服务端接收时间执行定期清理：普通日志保存 30 天，异常日志和原始性能指标保存 90 天。法律另有要求或处理争议确有必要时，可能在必要范围内延长保存。</li>
+          </ul>
+          <p>你可以清除应用数据或卸载应用来删除本地信息，可以在“设置 → 高级设置 → 诊断日志上报”中自主关闭或重新开启诊断日志上传，也可以在每次示教开始前取消上传。需要查询、更正、复制或删除已经发送到日志服务的信息，或撤回上传同意，可通过联系邮箱提出请求。为了定位随机安装标识，我们可能需要你提供应用内导出的诊断信息。</p>
+          <p>关闭上报、清除应用数据或卸载应用，不会自动删除服务器已收到的诊断与反馈信息。申请处理某条反馈时，请尽可能保留提交时间、问题描述等线索，便于核对；请勿为此发送账号密码等无关信息。</p>
+        </section>
+
+        <section id="protection" tabindex="-1">
+          <h2>6. 信息保护</h2>
+          <p>我们采取 HTTPS 传输、随机安装标识、敏感字段脱敏、本地私有存储和最小权限等措施保护信息。互联网传输和软件运行无法保证绝对安全；发生可能影响个人权益的安全事件时，我们会依法采取补救和告知措施。</p>
+        </section>
+
+        <section id="special-groups" tabindex="-1">
+          <h2>7. 长辈、未成年人及他人信息</h2>
+          <p>银杏主要面向长辈及协助配置手机的家属。家属添加联系人、开启自动接听或设置紧急联系人前，应确认已获得设备使用者和相关联系人的同意。未成年人应在监护人指导下使用本应用。</p>
+        </section>
+
+        <section id="contact" tabindex="-1">
+          <h2>8. 政策更新与联系我们 <a class="legal-change-label" href="#document-updates">本次修订</a></h2>
+          <p>功能或信息处理方式发生重要变化时，我们会更新本政策，并通过应用、网站或版本说明提示。重大变化需要重新征得同意的，我们会依法另行处理。</p>
+          <p>首次生效日期记录本政策最初生效的时间，后续修订不改变该日期；最近更新时间记录本次修订的时间。你可以随时查看<a href="#document-updates">本次更新摘要与修改对照</a>，收起对照后仍可再次展开。</p>
+          <p>打开本页、阅读正文或收起修改对照，不代表授予新的信息处理权限，也不能替代依法需要的单独授权或重新同意。</p>
+          <p>联系邮箱：<!--email_off--><a class="legal-contact" href="mailto:yinxing@722688.xyz">yinxing@722688.xyz</a><!--/email_off--></p>
+        </section>
+
+        <div class="legal-end">
+          <p>你已阅读到隐私政策末尾</p>
+          <a href="./terms.html"><span>继续查看<strong>服务条款</strong></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+        </div>
       </article>
     </div>
   </main>
 
-  <footer class="site-footer legal-footer">
+  <footer class="legal-footer">
     <p>银杏 · 让手机更简单</p>
-    <div class="footer-links"><a href="./terms.html">服务条款</a><a href="./index.html">返回首页</a></div>
+    <div class="footer-links"><a href="./terms.html">服务条款</a><a href="./index.html">返回官网</a></div>
   </footer>
+
+  <nav class="legal-reader-tools" aria-label="阅读工具" id="legal-reader-tools" tabindex="-1">
+    <a href="#legal-directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1" /></svg>章节目录</a>
+    <a href="#page-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5" /></svg>返回顶部</a>
+  </nav>
 </body>
 </html>

@@ -21,6 +21,8 @@ internal object LobsterFeedback {
 
     private fun receiptFile(context: Context) = AtomicFile(File(context.noBackupFilesDir, "feedback-receipt"))
 
+    fun hasReceipt(context: Context): Boolean = receiptFile(context).baseFile.isFile
+
     // 只在现有反馈提交的 IO 队列上创建；查询不创建凭据，也不使用诊断安装标识。
     fun receiptHash(context: Context): String {
         val file = receiptFile(context)

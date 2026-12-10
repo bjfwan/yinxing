@@ -18,6 +18,8 @@ data class LobsterFailureUiState(
     val maxDepth: Int,
     val recentWindowClass: String? = null,
     val tabLabelHits: List<String>? = null,
+    val snapshotDetail: String? = null,
+    val structure: LobsterFailureStructure? = null,
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         safeClass(windowClass)?.let { put("window_class", it) }
@@ -31,6 +33,8 @@ data class LobsterFailureUiState(
         put("clickable_count", clickableCount.coerceIn(0, 500))
         put("editable_count", editableCount.coerceIn(0, 100))
         put("max_depth", maxDepth.coerceIn(0, 32))
+        LobsterDiagnosticDetail.sanitize(snapshotDetail)?.let { put("snapshot_detail", it) }
+        structure?.let { LobsterFailureStructure.fromJson(it.toJson()) }?.let { put("structure", it.toJson()) }
     }
 
     companion object {
@@ -48,6 +52,8 @@ data class LobsterFailureUiState(
             tabLabelHits = json.optJSONArray("tab_label_hits")?.toStringList()?.let { hits ->
                 weChatTabLabels.filter(hits::contains)
             },
+            snapshotDetail = LobsterDiagnosticDetail.sanitize(json.optString("snapshot_detail").takeIf(String::isNotEmpty)),
+            structure = json.optJSONObject("structure")?.let(LobsterFailureStructure::fromJson),
         )
     }
 }

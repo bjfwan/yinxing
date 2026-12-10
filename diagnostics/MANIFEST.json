@@ -1,189 +1,225 @@
 {
   "module": "yinxing-diagnostics",
-  "appVersionName": "2.5.2",
-  "appVersionCode": 28,
+  "appVersionName": "2.5.3",
+  "appVersionCode": 29,
   "diagnosticSchemaVersion": 5,
-  "sourceCommit": "08b650e",
-  "generatedAt": "2026-11-30T08:29:52.759Z",
+  "sourceCommit": "62c8d48",
+  "generatedAt": "2026-12-10T08:22:58.291Z",
   "apk": {
     "file": "app-release.apk",
-    "sha256": "5e7e118b010ebe1189894af188885a576c9166652b195184a47bb2d73080cb96",
-    "bytes": 3333175
+    "sha256": "95078c84813df15ed21d58dc7a7b8377d697447aecf1ca9bb49f9424636e2438",
+    "bytes": 3433699
   },
   "files": [
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/diagnostics/LauncherDiagnosticReport.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/diagnostics/LauncherDiagnosticReport.kt",
-      "sha256": "2cda90dcacc84da3937ca4706fb23a02aa30ee4f7c920f6d7e19d67bac4f6262",
-      "bytes": 3695
+      "sha256": "ae4622704b3d809f97b99e4b5009759bd4cb6ed9c42a53fe25a6e9c89ed7af31",
+      "bytes": 3782
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterAnrEventFactory.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterAnrEventFactory.kt",
-      "sha256": "cf2f9fb489f83bdebba3d91cddfb6883b56d3da2d2cc9a050f14778550f7e292",
-      "bytes": 5126
+      "sha256": "9ebfd182247c33cc43163c85478aa7858716622fef8e9944c2931f26ec113b44",
+      "bytes": 5249
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterAtomicStorage.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterAtomicStorage.kt",
-      "sha256": "fb1868f0a69e4dbce31b4112f9caf77835bc8025044a5fab2150b43ae36fa16f",
-      "bytes": 2187
+      "sha256": "19de6671611f795ee93cbf40deece98418dcd676c8892e7a1778cb1d28d89906",
+      "bytes": 2247
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterBuildIdentity.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterBuildIdentity.kt",
-      "sha256": "451be979f60a305e95d5b9f0431ae9f2ba35e65271f254c039e952010ef98535",
-      "bytes": 1596
+      "sha256": "5ccb63e78c8f4aa63cc94a1774e3e8a19383f919a7d0b730faeafff546c2f0c1",
+      "bytes": 1636
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterCallEvidence.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterCallEvidence.kt",
-      "sha256": "dc1463ba6f1814d545e01ea9c32c4e1f6b3b397fe2361bce7c307e948f99b44c",
-      "bytes": 1543
+      "sha256": "12a3cb62f81e194392446c9e4c740df0cb651ff853798601ab93d8cef782f50e",
+      "bytes": 1580
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterClient.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterClient.kt",
-      "sha256": "5f8b18c9d2fda4aefae246a137746484b083e48ce795f0a48f809c564d04a3da",
-      "bytes": 14850
+      "sha256": "5ad902b1b1deee54cb5919d70d87db631f3acff79785517d42a0116619ec2f86",
+      "bytes": 19659
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterCrashReporter.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterCrashReporter.kt",
-      "sha256": "74de8d3fd2ed822a4c971142da1e26eb98f39b42f4cd7c99676d5e16defaf703",
-      "bytes": 3907
+      "sha256": "47b46b4b984685852759839e1ba165c73e8d61a2a0906b32c17bc19a2076f61d",
+      "bytes": 4008
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterDeliveryConsent.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterDeliveryConsent.kt",
-      "sha256": "599b68ecf803fbc8dadac6780a628b268764cf76fea97026b271aa03dc84a601",
-      "bytes": 1928
+      "sha256": "ff6e1041de7c524972868fecfe2017359bbcf3eca6b3cecb4e2f9fad90c82ec3",
+      "bytes": 1989
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterDeliveryEngine.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterDeliveryEngine.kt",
-      "sha256": "9018646bbbc9cf5ac88cd423887b493f632666a0ea2eb72426460b77fe25db83",
-      "bytes": 6248
+      "sha256": "0041d6ecba329f85379456732f20b1173a4a7543ceea2db7c10a94935ff3602b",
+      "bytes": 6385
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterDeliveryTriggers.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterDeliveryTriggers.kt",
-      "sha256": "681769399b0a05d0bd9294d41d7de3cfc9dbe465c28d08c42a0e342f36dda906",
-      "bytes": 2288
+      "sha256": "6d22d78ad610aeda5b96d578aeacd98087ba657516bdd5951670238130e53eea",
+      "bytes": 2340
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterDeviceIdentity.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterDeviceIdentity.kt",
-      "sha256": "cad3e409c8b226265f8b37b30f5c9beeb9de12b6faf0530ae5c5adbfb9398add",
-      "bytes": 860
+      "sha256": "1d718f74aa53a6482049d1b4827104424da339dfd9365f2f11788bd93217c101",
+      "bytes": 887
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterDeviceState.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterDeviceState.kt",
-      "sha256": "c3dbffdd6c8e22da56670ba66a7e3c3ab6fb744ee31531238e9d86405d6a022c",
-      "bytes": 10511
+      "sha256": "eb524026674c778f6b6a69ac722d4e63ec3b06b387faba70f344919172afd4d5",
+      "bytes": 10736
+    },
+    {
+      "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterDiagnosticContract.kt",
+      "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterDiagnosticContract.kt",
+      "sha256": "a57a402ef41a3aeee8a798ff1948a8c8e2035269d8e8eb71a8a4b379e5a74ea6",
+      "bytes": 15514
+    },
+    {
+      "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterDiagnosticDetail.kt",
+      "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterDiagnosticDetail.kt",
+      "sha256": "aed834d91f454c8ed73e41c99e8a8cc18bf041ead798bd3c39b7ab5579d9d7f0",
+      "bytes": 1723
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterEventSequence.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterEventSequence.kt",
-      "sha256": "64ed7fc3c65001d7a51ac91b688ab5da36af67644fb857501a08fd9dbeeb728f",
-      "bytes": 219
+      "sha256": "c4efed1dc4f4d3726961cfedfab1dca858c625f29e2bfd588a306884a9fd55b5",
+      "bytes": 228
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterEventTaxonomy.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterEventTaxonomy.kt",
-      "sha256": "68c9ac9b434784a12d6a41d341ce4b92769917e7b448c1037ba972fbc0e82b8b",
-      "bytes": 3648
+      "sha256": "387f446b127096109597490a7e61264454866cf7ab2c2ed2a81c676201c55e32",
+      "bytes": 3711
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterFailureSample.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterFailureSample.kt",
-      "sha256": "0e363e46c6599a7ee7a95434f4bd1465777ba7b359e6c05c3497c4b87042f88e",
-      "bytes": 11656
+      "sha256": "614c8e4c17a9385e55d10d43885772184ec9cbe5c55c39fe33cff7e09ae62311",
+      "bytes": 12423
+    },
+    {
+      "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterFailureStructure.kt",
+      "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterFailureStructure.kt",
+      "sha256": "01bd39f134fbf16b1b3cae216b111730a9e604b7f6aa2b65239de6032069dc95",
+      "bytes": 4171
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterFeedback.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterFeedback.kt",
-      "sha256": "eeb801446841cec663bed546f3b166a85a4da760ba8d1cf0cb121abc45ceff5a",
-      "bytes": 2959
+      "sha256": "814dba377b7eb87117ae8b459d43f8e767bc3185f53f9c1163ea8d75b0b1d8d2",
+      "bytes": 3119
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterHeartbeat.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterHeartbeat.kt",
-      "sha256": "ece98431fcf7b938725c00c04b0a74693b5deea19d0c13dfc7843a99b217a8ac",
-      "bytes": 1745
+      "sha256": "64134c81be2f8fa8e0e6fe34779f9981812796de37841c85e98e925420e0bd6c",
+      "bytes": 1788
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterHttpTransport.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterHttpTransport.kt",
-      "sha256": "b52f85178d3ee59a65be912439fe5d0305e652345508493b08978fc3c8c3d5c1",
-      "bytes": 5220
+      "sha256": "d8160855d4d6be2c4588d02e57443ea7e63f93634bc74f7d2c4f2383437a829f",
+      "bytes": 5328
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterLogSanitizer.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterLogSanitizer.kt",
-      "sha256": "e371bbc709f63b3396e0afdaf691939a187fe03e283e3378c9df08c30ac5cd23",
-      "bytes": 1408
+      "sha256": "dc57ed1795d43e97206ff306236ef2e1b9d3d789ee095ad05871d89b77061e0d",
+      "bytes": 1439
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterMainThreadWatchdog.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterMainThreadWatchdog.kt",
-      "sha256": "0a2974d9f3bf0d0eab5c2c990cd0d75ebde362ac87a69197d18a8639ce6a78b8",
-      "bytes": 5610
+      "sha256": "7ff85a54e2ef5269bb6250cc40190d641b464ab9a09ae5f530512c8a25801594",
+      "bytes": 7478
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterPendingReport.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterPendingReport.kt",
-      "sha256": "762c5c89fb17fd7123ce6838e2318a8471fd9f368d0b63e4f874e3e4d2a3dff6",
-      "bytes": 9642
+      "sha256": "d715407d259ae90bb97b3d6e26df3b0b4a56edaccc6c14458ca2636a71dbc130",
+      "bytes": 9859
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterProcessExitReporter.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterProcessExitReporter.kt",
-      "sha256": "6d5433a87b26396447be063789f61d633bed073cdfc11bb2dd381553e8b38aed",
-      "bytes": 3049
+      "sha256": "4c8c34773f0b34be1c08f33fbab7157dc66c204282b6824c83c91bf2c40948f3",
+      "bytes": 3118
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterRuntimePolicy.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterRuntimePolicy.kt",
-      "sha256": "485f853c68adf17eee6e2c0b27071604dfd8abb0b13b98ecd0469b19a77fdfbb",
-      "bytes": 1247
+      "sha256": "3f2c5731830cc6a2608eb7f32b115d335e0a273660658563095fcfed5e504cfa",
+      "bytes": 1282
+    },
+    {
+      "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterSessionTrace.kt",
+      "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterSessionTrace.kt",
+      "sha256": "b356d11e4d0c3df2f9cc5250f46334b7115982afc32de6781f971e966a3c0344",
+      "bytes": 3686
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterSettingEventFactory.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterSettingEventFactory.kt",
-      "sha256": "423753d1669b0c8c0e92a68410d985bbcc3d5f58e2eb57c449963dc163381835",
-      "bytes": 12622
+      "sha256": "dda9b0e192d0505d2407328e6811a27f2749228e5d7344f7e99005a58f84c755",
+      "bytes": 12937
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterStructuredReport.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterStructuredReport.kt",
-      "sha256": "ef1eabe828b6ca59ab3e264d78c70d58ee695bbd2e765d2a27d47098416a4800",
-      "bytes": 3066
+      "sha256": "6ed5855220dc75d584aeff7d06ef88063ed0e8240ec5bf0fcb8f437a34b78ce5",
+      "bytes": 3591
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterTrace.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterTrace.kt",
-      "sha256": "9160d266bacd2851419ec2bd414f58df661a614071a2bb5562a23f2506a1d858",
-      "bytes": 272
+      "sha256": "a5e9130562f3fa92d49ae204da220e89da04c5354ec2edcb1fc0def6bd1986ad",
+      "bytes": 283
+    },
+    {
+      "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterTraceCheckpointStore.kt",
+      "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterTraceCheckpointStore.kt",
+      "sha256": "ff31e1720a88553ced0cf2be5ad98fdc3a53b94abc2a157a6e83c21923e219dd",
+      "bytes": 3647
+    },
+    {
+      "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterTraceRetention.kt",
+      "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterTraceRetention.kt",
+      "sha256": "e60cb38393ac69d6c69a5fad86bb9741c76d84a8ec204706d20a3dd7a2df0ec1",
+      "bytes": 1814
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterUsageEvent.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterUsageEvent.kt",
-      "sha256": "863611a93097b425ffc94fc34581f8bede1db76d176c22d8f5b9f5af23a013f7",
-      "bytes": 6671
+      "sha256": "2a4f43997e85a975ca0d73e1288db2443b0a20393e823a4cfa9068bc70a75da8",
+      "bytes": 6850
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/common/lobster/LobsterUserReportFactory.kt",
       "mirrorPath": "src/com/yinxing/launcher/common/lobster/LobsterUserReportFactory.kt",
-      "sha256": "9f47c6f50fca54129eced90ffac17dff32b37c1f043a9d346ec0500f92cf0310",
-      "bytes": 1595
+      "sha256": "fa5707b136638fa1013d83daf534058aea331e78b65c44ae44264af92affe8ee",
+      "bytes": 1638
     },
     {
       "path": "app/src/main/java/com/yinxing/launcher/feature/callreturn/CallReturnDiagnostics.kt",
       "mirrorPath": "src/com/yinxing/launcher/feature/callreturn/CallReturnDiagnostics.kt",
-      "sha256": "d9f836d3894a6b7a0ee0bfffc291f0c93706511c86bfe51fa65d809f509b9635",
-      "bytes": 4464
+      "sha256": "a7f4ab4637f79364bb5c6da74811924bf407f52c386c78cb3c6aa62717d9f419",
+      "bytes": 4550
     }
   ]
 }

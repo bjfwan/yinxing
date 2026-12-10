@@ -16,7 +16,9 @@ data class LobsterTraceStep(
     val outcome: LobsterStepOutcome,
     val detail: String? = null,
     val durationMs: Long? = null,
-    val occurredAt: String
+    val occurredAt: String,
+    val sequence: Long? = null,
+    val phase: String? = null
 )
 
 data class LobsterReportDetails(
@@ -33,7 +35,8 @@ data class LobsterReportDetails(
     val sensitiveValues: List<String> = emptyList(),
     val terminal: Boolean = false,
     val resultCode: String? = null,
-    val callEvidence: LobsterCallEvidence? = null
+    val callEvidence: LobsterCallEvidence? = null,
+    val traceIntegrity: LobsterTraceIntegrity? = null
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         traceId.clean(120)?.let { put("trace_id", it) }
@@ -46,6 +49,7 @@ data class LobsterReportDetails(
         if (terminal) put("terminal", true)
         resultCode.clean(120)?.let { put("result_code", it) }
         callEvidence?.let { put("call_evidence", it.toJson()) }
+        traceIntegrity?.let { put("trace_integrity", it.toJson()) }
         userDescription.clean(800)?.let {
             put("user_description", LobsterLogSanitizer.sanitize(it, sensitiveValues))
         }
@@ -55,13 +59,16 @@ data class LobsterReportDetails(
         stallDurationMs?.coerceIn(0L, 86_400_000L)?.let { put("stall_duration_ms", it) }
         if (steps.isNotEmpty()) {
             put("steps", JSONArray().apply {
-                steps.take(100).forEach { step ->
+                LobsterTraceRetention.bound(steps).forEach { step ->
                     put(JSONObject().apply {
                         put("step_code", step.stepCode.clean(80).orEmpty())
                         put("step_name", step.stepName.clean(120).orEmpty())
                         put("action", step.action.clean(120).orEmpty())
                         put("outcome", step.outcome.wireValue)
-                        step.detail.clean(500)?.let { put("detail", LobsterLogSanitizer.sanitize(it, sensitiveValues)) }
+                        step.sequence?.let { put("sequence", it) }
+                        step.phase?.let { put("phase", it) }
+                        (if (traceIntegrity != null) LobsterDiagnosticDetail.sanitize(step.detail) else step.detail.clean(500))
+                            ?.let { put("detail", LobsterLogSanitizer.sanitize(it, sensitiveValues)) }
                         step.durationMs?.takeIf { it >= 0 }?.let { put("duration_ms", it) }
                         put("occurred_at", step.occurredAt.clean(40).orEmpty())
                     })

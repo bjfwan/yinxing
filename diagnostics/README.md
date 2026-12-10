@@ -1,15 +1,17 @@
 # 银杏日志上报链路（源码镜像）
 
-导出时的 App 版本字段：银杏 **v2.5.2**（versionCode 28）·
+
+
+导出时的 App 版本字段：银杏 **v2.5.3**（versionCode 29）·
 诊断 `schema_version 5` ·
-导出源码提交 `08b650e` ·
-导出于 2026-11-30T08:29:52.759Z ·
-文件数 29
+导出源码提交 `62c8d48` ·
+导出于 2026-12-10T08:22:58.291Z ·
+文件数 35
 
 对应安装包 `app-release.apk` 的 SHA-256（导出时读取的发布文件指纹）：
 
 ```
-5e7e118b010ebe1189894af188885a576c9166652b195184a47bb2d73080cb96
+95078c84813df15ed21d58dc7a7b8377d697447aecf1ca9bb49f9424636e2438
 ```
 
 ---
@@ -102,35 +104,41 @@
 
 ## 本版文件指纹
 
-- `src/com/yinxing/launcher/common/diagnostics/LauncherDiagnosticReport.kt` — `2cda90dcacc84da3`
-- `src/com/yinxing/launcher/common/lobster/LobsterAnrEventFactory.kt` — `cf2f9fb489f83bde`
-- `src/com/yinxing/launcher/common/lobster/LobsterAtomicStorage.kt` — `fb1868f0a69e4dbc`
-- `src/com/yinxing/launcher/common/lobster/LobsterBuildIdentity.kt` — `451be979f60a305e`
-- `src/com/yinxing/launcher/common/lobster/LobsterCallEvidence.kt` — `dc1463ba6f1814d5`
-- `src/com/yinxing/launcher/common/lobster/LobsterClient.kt` — `5f8b18c9d2fda4ae`
-- `src/com/yinxing/launcher/common/lobster/LobsterCrashReporter.kt` — `74de8d3fd2ed822a`
-- `src/com/yinxing/launcher/common/lobster/LobsterDeliveryConsent.kt` — `599b68ecf803fbc8`
-- `src/com/yinxing/launcher/common/lobster/LobsterDeliveryEngine.kt` — `9018646bbbc9cf5a`
-- `src/com/yinxing/launcher/common/lobster/LobsterDeliveryTriggers.kt` — `681769399b0a05d0`
-- `src/com/yinxing/launcher/common/lobster/LobsterDeviceIdentity.kt` — `cad3e409c8b22626`
-- `src/com/yinxing/launcher/common/lobster/LobsterDeviceState.kt` — `c3dbffdd6c8e22da`
-- `src/com/yinxing/launcher/common/lobster/LobsterEventSequence.kt` — `64ed7fc3c65001d7`
-- `src/com/yinxing/launcher/common/lobster/LobsterEventTaxonomy.kt` — `68c9ac9b434784a1`
-- `src/com/yinxing/launcher/common/lobster/LobsterFailureSample.kt` — `0e363e46c6599a7e`
-- `src/com/yinxing/launcher/common/lobster/LobsterFeedback.kt` — `eeb801446841cec6`
-- `src/com/yinxing/launcher/common/lobster/LobsterHeartbeat.kt` — `ece98431fcf7b938`
-- `src/com/yinxing/launcher/common/lobster/LobsterHttpTransport.kt` — `b52f85178d3ee59a`
-- `src/com/yinxing/launcher/common/lobster/LobsterLogSanitizer.kt` — `e371bbc709f63b33`
-- `src/com/yinxing/launcher/common/lobster/LobsterMainThreadWatchdog.kt` — `0a2974d9f3bf0d0e`
-- `src/com/yinxing/launcher/common/lobster/LobsterPendingReport.kt` — `762c5c89fb17fd71`
-- `src/com/yinxing/launcher/common/lobster/LobsterProcessExitReporter.kt` — `6d5433a87b263964`
-- `src/com/yinxing/launcher/common/lobster/LobsterRuntimePolicy.kt` — `485f853c68adf17e`
-- `src/com/yinxing/launcher/common/lobster/LobsterSettingEventFactory.kt` — `423753d1669b0c8c`
-- `src/com/yinxing/launcher/common/lobster/LobsterStructuredReport.kt` — `ef1eabe828b6ca59`
-- `src/com/yinxing/launcher/common/lobster/LobsterTrace.kt` — `9160d266bacd2851`
-- `src/com/yinxing/launcher/common/lobster/LobsterUsageEvent.kt` — `863611a93097b425`
-- `src/com/yinxing/launcher/common/lobster/LobsterUserReportFactory.kt` — `9f47c6f50fca5412`
-- `src/com/yinxing/launcher/feature/callreturn/CallReturnDiagnostics.kt` — `d9f836d3894a6b7a`
+- `src/com/yinxing/launcher/common/diagnostics/LauncherDiagnosticReport.kt` — `ae4622704b3d809f`
+- `src/com/yinxing/launcher/common/lobster/LobsterAnrEventFactory.kt` — `9ebfd182247c33cc`
+- `src/com/yinxing/launcher/common/lobster/LobsterAtomicStorage.kt` — `19de6671611f795e`
+- `src/com/yinxing/launcher/common/lobster/LobsterBuildIdentity.kt` — `5ccb63e78c8f4aa6`
+- `src/com/yinxing/launcher/common/lobster/LobsterCallEvidence.kt` — `12a3cb62f81e1943`
+- `src/com/yinxing/launcher/common/lobster/LobsterClient.kt` — `5ad902b1b1deee54`
+- `src/com/yinxing/launcher/common/lobster/LobsterCrashReporter.kt` — `47b46b4b98468585`
+- `src/com/yinxing/launcher/common/lobster/LobsterDeliveryConsent.kt` — `ff6e1041de7c5249`
+- `src/com/yinxing/launcher/common/lobster/LobsterDeliveryEngine.kt` — `0041d6ecba329f85`
+- `src/com/yinxing/launcher/common/lobster/LobsterDeliveryTriggers.kt` — `6d22d78ad610aeda`
+- `src/com/yinxing/launcher/common/lobster/LobsterDeviceIdentity.kt` — `1d718f74aa53a648`
+- `src/com/yinxing/launcher/common/lobster/LobsterDeviceState.kt` — `eb524026674c778f`
+- `src/com/yinxing/launcher/common/lobster/LobsterDiagnosticContract.kt` — `a57a402ef41a3aee`
+- `src/com/yinxing/launcher/common/lobster/LobsterDiagnosticDetail.kt` — `aed834d91f454c8e`
+- `src/com/yinxing/launcher/common/lobster/LobsterEventSequence.kt` — `c4efed1dc4f4d372`
+- `src/com/yinxing/launcher/common/lobster/LobsterEventTaxonomy.kt` — `387f446b12709610`
+- `src/com/yinxing/launcher/common/lobster/LobsterFailureSample.kt` — `614c8e4c17a9385e`
+- `src/com/yinxing/launcher/common/lobster/LobsterFailureStructure.kt` — `01bd39f134fbf16b`
+- `src/com/yinxing/launcher/common/lobster/LobsterFeedback.kt` — `814dba377b7eb871`
+- `src/com/yinxing/launcher/common/lobster/LobsterHeartbeat.kt` — `64134c81be2f8fa8`
+- `src/com/yinxing/launcher/common/lobster/LobsterHttpTransport.kt` — `d8160855d4d6be2c`
+- `src/com/yinxing/launcher/common/lobster/LobsterLogSanitizer.kt` — `dc57ed1795d43e97`
+- `src/com/yinxing/launcher/common/lobster/LobsterMainThreadWatchdog.kt` — `7ff85a54e2ef5269`
+- `src/com/yinxing/launcher/common/lobster/LobsterPendingReport.kt` — `d715407d259ae90b`
+- `src/com/yinxing/launcher/common/lobster/LobsterProcessExitReporter.kt` — `4c8c34773f0b34be`
+- `src/com/yinxing/launcher/common/lobster/LobsterRuntimePolicy.kt` — `3f2c5731830cc6a2`
+- `src/com/yinxing/launcher/common/lobster/LobsterSessionTrace.kt` — `b356d11e4d0c3df2`
+- `src/com/yinxing/launcher/common/lobster/LobsterSettingEventFactory.kt` — `dda9b0e192d0505d`
+- `src/com/yinxing/launcher/common/lobster/LobsterStructuredReport.kt` — `6ed5855220dc75d5`
+- `src/com/yinxing/launcher/common/lobster/LobsterTrace.kt` — `a5e9130562f3fa92`
+- `src/com/yinxing/launcher/common/lobster/LobsterTraceCheckpointStore.kt` — `ff31e1720a88553c`
+- `src/com/yinxing/launcher/common/lobster/LobsterTraceRetention.kt` — `e60cb38393ac69d6`
+- `src/com/yinxing/launcher/common/lobster/LobsterUsageEvent.kt` — `2a4f43997e85a975`
+- `src/com/yinxing/launcher/common/lobster/LobsterUserReportFactory.kt` — `fa5707b136638fa1`
+- `src/com/yinxing/launcher/feature/callreturn/CallReturnDiagnostics.kt` — `a7f4ab4637f79364`
 
 完整清单见 `MANIFEST.json`。
 

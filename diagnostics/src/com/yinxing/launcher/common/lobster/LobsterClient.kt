@@ -11,6 +11,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -45,6 +47,8 @@ object LobsterClient {
     private val runtimeLock = Any()
     @Volatile private var runtime: Runtime? = null
     @Volatile private var consentStore: LobsterDeliveryConsent? = null
+    private var checkpointsRecovered = false
+    private val traceMutex = Mutex()
 
     private data class Runtime(val store: LobsterFileDeliveryStore, val engine: LobsterDeliveryEngine, val triggers: LobsterDeliveryTriggers)
 
@@ -55,7 +59,70 @@ object LobsterClient {
         if (logBuffer.length > MAX_LOG_BUFFER_CHARS) logBuffer.delete(0, logBuffer.length - MAX_LOG_BUFFER_CHARS)
     }
 
-    fun start(context: Context) = flushPendingReports(context)
+    fun start(context: Context) {
+        flushPendingReports(context)
+        scope.launch {
+            if (checkpointsRecovered || !shouldUploadCurrentRuntime(context)) return@launch
+            try {
+                ensureRuntime(context)
+                val generation = consent(context).current() ?: return@launch
+                traceMutex.withLock {
+                val checkpoints = LobsterTraceCheckpointStore(context.applicationContext)
+                checkpoints.retainGeneration(generation)
+                checkpoints.recover(generation).forEach { details ->
+                    enqueueTrace(context, details, "trace_recovered", LobsterReportStatus.REPORTED, generation)
+                    checkpoints.save(details, generation)
+                }
+                checkpointsRecovered = true
+                }
+            } catch (_: Exception) {
+                checkpointsRecovered = false
+                DebugLog.w(TAG, "会话检查点恢复未完成")
+            }
+        }
+    }
+
+    /** Explicit request evidence; never consumes the shared process log buffer. Disk/network work stays on IO. */
+    fun recordTraceCheckpoint(context: Context, details: LobsterReportDetails, publish: Boolean = false, terminalEvent: LobsterUsageEvent? = null) {
+        if (!shouldUploadCurrentRuntime(context)) return
+        val revision = privacyRevision.get()
+        val snapshot = details.copy(steps = details.steps.toList())
+        scope.launch {
+            try {
+                traceMutex.withLock {
+                if (revision != privacyRevision.get() || !shouldUploadCurrentRuntime(context)) return@launch
+                ensureRuntime(context)
+                val generation = consent(context).current() ?: return@launch
+                if (snapshot.terminal) {
+                    enqueueTrace(context, snapshot, "trace_terminal", terminalEvent?.status ?: LobsterReportStatus.REPORTED, generation, terminalEvent)
+                    LobsterTraceCheckpointStore(context).save(snapshot, generation)
+                } else {
+                    LobsterTraceCheckpointStore(context).save(snapshot, generation)
+                    if (publish) enqueueTrace(context, snapshot, "trace_checkpoint", LobsterReportStatus.REPORTED, generation)
+                }
+                }
+            } catch (_: Exception) { DebugLog.w(TAG, "会话检查点未持久化，证据可能不完整") }
+        }
+    }
+
+    private suspend fun enqueueTrace(context: Context, details: LobsterReportDetails, action: String,
+        status: LobsterReportStatus, generation: String, terminalEvent: LobsterUsageEvent? = null) {
+        val persisted = details.copy(traceIntegrity = details.traceIntegrity?.copy(checkpointSequence = details.traceIntegrity.emittedCount))
+        val reportDetails = terminalEvent?.details?.copy(traceIntegrity = persisted.traceIntegrity, steps = persisted.steps) ?: persisted
+        val taxonomy = terminalEvent?.let { LobsterEventTaxonomy(it.category, it.eventType, it.action) }
+            ?: LobsterEventTaxonomy(LobsterLogCategory.WECHAT_VIDEO, LobsterEventType.DIAGNOSTIC, action)
+        val json = createReportBody(context, terminalEvent?.scene ?: "微信会话诊断", status,
+            terminalEvent?.summary ?: action, terminalEvent?.logLine ?: "[诊断] $action", reportDetails, eventSequence.next(), taxonomy)
+        details.traceId?.let { traceId ->
+            val integrity = details.traceIntegrity
+            val idempotencyKey = listOf(traceId, action, integrity?.emittedCount ?: 0L, integrity?.terminalState ?: "open")
+                .joinToString(":").toByteArray(Charsets.UTF_8)
+            json.put("delivery_id", UUID.nameUUIDFromBytes(idempotencyKey).toString())
+        }
+        check(ensureRuntime(context).engine.enqueue(LobsterPendingReport(json.getString("delivery_id"), endpoint,
+            json.toString(), priority = if (details.terminal) LobsterDeliveryPriority.CRITICAL else LobsterDeliveryPriority.IMPORTANT,
+            consentGeneration = generation))) { "trace queue rejected" }
+    }
 
     /** UI 只读最后一次 IO 快照，不能在设置页扫描/解析队列。 */
     internal fun pendingReportCount(): Int = runtime?.store?.cachedCount ?: 0
@@ -162,6 +229,11 @@ object LobsterClient {
                 val app = context.applicationContext
                 val permission = consent(app)
                 permission.synchronize()
+                traceMutex.withLock {
+                    val checkpoints = LobsterTraceCheckpointStore(app)
+                    val generation = permission.current()
+                    if (generation == null) checkpoints.clear() else checkpoints.retainGeneration(generation)
+                }
                 val active = ensureRuntime(app)
                 if (permission.current() != null) active.triggers.start()
                 active.engine.consentChanged()

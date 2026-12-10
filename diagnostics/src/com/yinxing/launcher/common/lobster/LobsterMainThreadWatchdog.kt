@@ -10,13 +10,17 @@ import android.os.SystemClock
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
+internal data class MainThreadStallCapture<T>(val durationMs: Long, val sample: T)
+
 internal class MainThreadStallDetector(private val thresholdMs: Long) {
     private var lastHeartbeatMs = 0L
     private var reportedForCurrentStall = false
+    private var heartbeatGeneration = 0L
 
     @Synchronized
     fun onHeartbeat(nowMs: Long) {
         lastHeartbeatMs = nowMs
+        heartbeatGeneration++
         reportedForCurrentStall = false
     }
 
@@ -33,9 +37,33 @@ internal class MainThreadStallDetector(private val thresholdMs: Long) {
         reportedForCurrentStall = true
         return durationMs
     }
+
+    fun <T> captureReportableStall(
+        nowMs: Long,
+        debuggerConnected: Boolean,
+        onRecovered: (Long) -> Unit = {},
+        capture: (Long) -> T,
+    ): MainThreadStallCapture<T>? {
+        val (generation, duration) = synchronized(this) {
+            val duration = takeReportableStallDuration(nowMs, debuggerConnected) ?: return null
+            heartbeatGeneration to duration
+        }
+        // Binder/device-state reads and stack collection must not hold the heartbeat lock.
+        val sample = capture(duration)
+        val result = synchronized(this) {
+            if (heartbeatGeneration == generation) MainThreadStallCapture(duration, sample) else null
+        }
+        if (result == null) onRecovered(duration)
+        return result
+    }
 }
 
 object LobsterMainThreadWatchdog {
+    private data class Sample(
+        val deviceAsleep: Boolean,
+        val appForeground: Boolean,
+        val frames: List<StackTraceElement>,
+    )
     private const val HEARTBEAT_INTERVAL_MS = 1_000L
     private const val STALL_THRESHOLD_MS = 8_000L
     private const val MAX_ACTIONABLE_STALL_MS = 120_000L
@@ -46,6 +74,7 @@ object LobsterMainThreadWatchdog {
     private const val STALL_TOO_LONG_METRIC = "main_thread_stall_too_long_sample"
     private const val STALL_IDLE_METRIC = "main_thread_stall_idle_recovered_sample"
     private const val STALL_WATCHDOG_SELF_METRIC = "main_thread_stall_watchdog_self_sample"
+    private const val STALL_RECOVERED_DURING_CAPTURE_METRIC = "main_thread_stall_recovered_during_capture_sample"
 
     @Volatile
     private var started = false
@@ -73,13 +102,22 @@ object LobsterMainThreadWatchdog {
             Thread(runnable, "lobster-main-thread-watchdog").apply { isDaemon = true }
         }.scheduleAtFixedRate(
             {
-                val durationMs = detector.takeReportableStallDuration(
+                val captured = detector.captureReportableStall(
                     SystemClock.uptimeMillis(),
-                    Debug.isDebuggerConnected()
-                )
-                if (durationMs != null) {
+                    Debug.isDebuggerConnected(),
+                    onRecovered = { durationMs ->
+                        LobsterClient.reportMetrics(appContext, listOf(STALL_RECOVERED_DURING_CAPTURE_METRIC to durationMs))
+                    },
+                ) { durationMs ->
                     val deviceAsleep = powerManager?.isInteractive == false
                     val appForeground = isAppForeground()
+                    Sample(deviceAsleep, appForeground,
+                        if (!deviceAsleep && durationMs <= MAX_ACTIONABLE_STALL_MS) mainThread.stackTrace.toList()
+                        else emptyList())
+                }
+                if (captured != null) {
+                    val durationMs = captured.durationMs
+                    val (deviceAsleep, appForeground, frames) = captured.sample
                     if (deviceAsleep) {
                         LobsterClient.reportMetrics(
                             appContext,
@@ -91,7 +129,6 @@ object LobsterMainThreadWatchdog {
                             listOf(STALL_TOO_LONG_METRIC to durationMs)
                         )
                     } else {
-                        val frames = mainThread.stackTrace.toList()
                         when (MainThreadStallSampleClassifier.classify(frames)) {
                             MainThreadStallSample.ACTIONABLE -> LobsterClient.reportUsage(
                                 appContext,
