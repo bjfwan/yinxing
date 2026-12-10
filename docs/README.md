@@ -22,7 +22,7 @@
 ### 许可与发布
 
 - [许可说明（根目录）](../LICENSING.md)：分版本许可与免费承诺
-- 版本发布说明：[v2.5.2](release/v2.5.2.md)、[v2.5.1](release/v2.5.1.md)、[v2.5.0](release/v2.5.0.md)；更早的版本见[历史版本](https://yinxing.722688.xyz/versions.html)。
+- 版本发布说明：[v2.5.3](release/v2.5.3.md)、[v2.5.2](release/v2.5.2.md)、[v2.5.1](release/v2.5.1.md)、[v2.5.0](release/v2.5.0.md)；更早的版本见[历史版本](https://yinxing.722688.xyz/versions.html)。
 
 ### 官网与下载页物料
 
