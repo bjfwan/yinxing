@@ -34,6 +34,13 @@ data class LobsterCrashSnapshot(
         )
     }
 
+    /**
+     * 失败样本（诊断系统升级 P3）：与 [toUsageEvent] 返回的崩溃诊断事件并列、独立上传，
+     * 不替代它——给跨设备/跨进程的崩溃一个按异常类型+线程种类分组的指纹。
+     */
+    fun toFailureSampleEvent(): LobsterUsageEvent =
+        CrashFailureReportFactory.create(CrashFailureSampleFactory.create(exceptionType, threadKind))
+
     companion object {
         private const val MAX_STACK_LINES = 60
         private const val MAX_CAUSE_DEPTH = 3

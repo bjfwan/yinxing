@@ -18,7 +18,45 @@ object LobsterProcessExitReasons {
     const val DEPENDENCY_DIED = 12
 }
 
+internal enum class LobsterExitProcessCategory(val wireValue: String) {
+    MAIN("main"), SECONDARY("secondary"), UNKNOWN("unknown");
+
+    companion object {
+        fun from(processName: String?, packageName: String): LobsterExitProcessCategory = when {
+            packageName.isBlank() || processName.isNullOrBlank() -> UNKNOWN
+            processName == packageName -> MAIN
+            processName.startsWith("$packageName:") && processName.length > packageName.length + 1 -> SECONDARY
+            else -> UNKNOWN
+        }
+    }
+}
+
+internal data class LobsterProcessExitEvidence(
+    val timestampMs: Long? = null,
+    val status: Int? = null,
+    val importance: Int? = null,
+    val pssKb: Long? = null,
+    val rssKb: Long? = null,
+    val processCategory: LobsterExitProcessCategory = LobsterExitProcessCategory.UNKNOWN
+)
+
 object LobsterProcessExitClassifier {
+    internal fun classify(reason: Int, evidence: LobsterProcessExitEvidence): LobsterUsageEvent? {
+        val event = classify(reason) ?: return null
+        // Exit measurements belong to the previous process, unlike the current device-state snapshot.
+        // ApplicationExitInfo uses KB for both memory fields and zero when that measurement is unavailable.
+        val fields = listOf(
+            "exit_timestamp_ms=${evidence.timestampMs?.takeIf { it > 0 } ?: "unknown"}",
+            "reason=$reason",
+            "status=${evidence.status?.takeIf { it >= 0 } ?: "unknown"}",
+            "importance=${evidence.importance?.takeIf { it > 0 } ?: "unknown"}",
+            "pss_kb=${evidence.pssKb?.takeIf { it > 0 } ?: "unknown"}",
+            "rss_kb=${evidence.rssKb?.takeIf { it > 0 } ?: "unknown"}",
+            "process=${evidence.processCategory.wireValue}"
+        )
+        return event.copy(logLine = event.logLine + " " + fields.joinToString(" "))
+    }
+
     fun classify(reason: Int): LobsterUsageEvent? {
         val code = when (reason) {
             LobsterProcessExitReasons.SIGNALED -> "PROCESS_EXIT_SIGNALED"
@@ -61,9 +99,33 @@ object LobsterProcessExitReporter {
         exits.asSequence()
             .filter { it.timestamp > lastSeen }
             .sortedByDescending { it.timestamp }
-            .mapNotNull { LobsterProcessExitClassifier.classify(it.reason) }
+            .mapNotNull { exit ->
+                val evidence = LobsterProcessExitEvidence(
+                    timestampMs = runCatching { exit.timestamp }.getOrNull(),
+                    status = runCatching { exit.status }.getOrNull(),
+                    importance = runCatching { exit.importance }.getOrNull(),
+                    pssKb = runCatching { exit.pss }.getOrNull(),
+                    rssKb = runCatching { exit.rss }.getOrNull(),
+                    processCategory = LobsterExitProcessCategory.from(
+                        runCatching { exit.processName }.getOrNull(), appContext.packageName
+                    )
+                )
+                LobsterProcessExitClassifier.classify(exit.reason, evidence)?.let { event -> event to evidence }
+            }
             .firstOrNull()
-            ?.let { LobsterClient.reportUsage(appContext, it) }
+            ?.let { (event, evidence) ->
+                LobsterClient.reportUsage(appContext, event)
+                // 失败样本（诊断系统升级 P3）与上面的诊断事件并列上传，不互相替代。
+                val failureCode = event.details.errorCode
+                if (failureCode != null) {
+                    LobsterClient.reportUsage(
+                        appContext,
+                        ProcessExitFailureReportFactory.create(
+                            ProcessExitFailureSampleFactory.create(failureCode, evidence.processCategory.wireValue)
+                        )
+                    )
+                }
+            }
         prefs.edit().putLong(KEY_LAST_SEEN_TIMESTAMP, newestTimestamp).apply()
     }
 }

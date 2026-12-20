@@ -6,6 +6,7 @@ import android.net.NetworkCapabilities
 import android.os.Build
 import com.yinxing.launcher.BuildConfig
 import com.yinxing.launcher.common.util.DebugLog
+import com.yinxing.launcher.maintenance.MaintenanceDiagnosticIdentity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -47,10 +48,16 @@ object LobsterClient {
     private val runtimeLock = Any()
     @Volatile private var runtime: Runtime? = null
     @Volatile private var consentStore: LobsterDeliveryConsent? = null
+    @Volatile private var maintenanceIdentityProvider: () -> MaintenanceDiagnosticIdentity = { MaintenanceDiagnosticIdentity() }
     private var checkpointsRecovered = false
     private val traceMutex = Mutex()
 
     private data class Runtime(val store: LobsterFileDeliveryStore, val engine: LobsterDeliveryEngine, val triggers: LobsterDeliveryTriggers)
+
+    /** App composition injects a cached snapshot. This callback must never perform IO or alter maintenance. */
+    internal fun setMaintenanceIdentityProvider(provider: () -> MaintenanceDiagnosticIdentity) {
+        maintenanceIdentityProvider = provider
+    }
 
     /** 普通过程日志允许进程退出时丢失；关键结果必须调用 report/reportUsage。 */
     @Synchronized
@@ -125,7 +132,7 @@ object LobsterClient {
     }
 
     /** UI 只读最后一次 IO 快照，不能在设置页扫描/解析队列。 */
-    internal fun pendingReportCount(): Int = runtime?.store?.cachedCount ?: 0
+    internal fun pendingReportCount(): Int? = runtime?.store?.cachedCount
 
     fun report(
         context: Context,
@@ -252,18 +259,22 @@ object LobsterClient {
             executor.submit {
                 val active = ensureRuntime(app)
                 val generation = consent(app).current() ?: return@submit
-                val event = snapshot.toUsageEvent()
-                val body = createReportBody(app, event.scene, event.status, event.summary, event.logLine, event.details,
-                    eventSequence.next(), LobsterEventTaxonomy(event.category, event.eventType, event.action))
-                if (revision == privacyRevision.get() && consent(app).current() == generation) {
-                    active.store.enqueue(LobsterPendingReport(body.getString("delivery_id"), endpoint, body.toString(),
-                        priority = LobsterDeliveryPriority.CRITICAL, consentGeneration = generation))
+                // 崩溃诊断事件 + 失败样本（诊断系统升级 P3）并列持久化，共用同一份有界等待预算，
+                // 任一个失败都不影响另一个——两条都是独立的 LobsterPendingReport。
+                for (event in listOf(snapshot.toUsageEvent(), snapshot.toFailureSampleEvent())) {
+                    val body = createReportBody(app, event.scene, event.status, event.summary, event.logLine, event.details,
+                        eventSequence.next(), LobsterEventTaxonomy(event.category, event.eventType, event.action))
+                    if (revision == privacyRevision.get() && consent(app).current() == generation) {
+                        active.store.enqueue(LobsterPendingReport(body.getString("delivery_id"), endpoint, body.toString(),
+                            priority = LobsterDeliveryPriority.CRITICAL, consentGeneration = generation))
+                    }
                 }
             }.get(2, TimeUnit.SECONDS)
         } finally { executor.shutdownNow() }
     }
 
     internal fun close() {
+        maintenanceIdentityProvider = { MaintenanceDiagnosticIdentity() }
         runtime?.triggers?.close()
         runtime?.engine?.close()
         scope.cancel()
@@ -280,7 +291,8 @@ object LobsterClient {
             val permission = consent(context)
             permission.initialize()
             val store = LobsterFileDeliveryStore(context.applicationContext)
-            store.migrateLegacy(context, permission.current().orEmpty(), permission.current() != null)
+            val generation = permission.current()
+            store.migrateLegacy(context, generation.orEmpty(), allowed = generation != null)
             var engine: LobsterDeliveryEngine? = null
             val triggers = LobsterDeliveryTriggers(context) { engine?.trigger() }
             val created = LobsterDeliveryEngine(store, LobsterHttpTransport(endpoint, { BuildConfig.LOBSTER_UPLOAD_TOKEN.trim() }),
@@ -322,6 +334,12 @@ object LobsterClient {
         put("app_version", BuildConfig.VERSION_NAME)
         put("app_version_code", BuildConfig.VERSION_CODE)
         LobsterBuildIdentity.current().writeTo(this)
+        val maintenance = runCatching { maintenanceIdentityProvider().bounded() }
+            .getOrDefault(MaintenanceDiagnosticIdentity())
+        put("base_build_id", maintenance.baseBuildId)
+        put("patch_id", maintenance.patchId)
+        put("patch_build_id", maintenance.patchBuildId)
+        put("policy_version", maintenance.policyVersion)
         put("created_at", SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply {
             timeZone = TimeZone.getTimeZone("UTC")
         }.format(Date()))

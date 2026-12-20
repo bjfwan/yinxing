@@ -7,21 +7,21 @@
   <meta name="description" content="查看银杏 Android 长辈桌面从 v1.0.0 到当前版本的完整发布记录，并下载需要的 APK。" />
   <meta name="author" content="bjfwan" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#ecefeb" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141915" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="theme-color" content="#fcfdfe" />
   <link rel="canonical" href="https://yinxing.722688.xyz/versions" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="历史版本 | 银杏 Yinxing" />
   <meta property="og:description" content="银杏从 v1.0.0 到当前版本的完整发布记录。" />
   <meta property="og:url" content="https://yinxing.722688.xyz/versions" />
-  <meta property="og:image" content="https://yinxing.722688.xyz/assets/images/yinxing-family-hero.png" />
+  <meta property="og:image" content="https://yinxing.722688.xyz/assets/images/yinxing-family-hero.jpg" />
   <meta property="og:image:alt" content="银杏 Android 长辈桌面真实使用场景" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:site_name" content="银杏 Yinxing" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="历史版本 | 银杏 Yinxing" />
   <meta name="twitter:description" content="查看银杏 Android 长辈桌面的正式发布记录与 APK 下载。" />
-  <meta name="twitter:image" content="https://yinxing.722688.xyz/assets/images/yinxing-family-hero.png" />
+  <meta name="twitter:image" content="https://yinxing.722688.xyz/assets/images/yinxing-family-hero.jpg" />
   <meta name="twitter:image:alt" content="银杏 Android 长辈桌面真实使用场景" />
   <script type="application/ld+json">
   {
@@ -44,7 +44,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=20260901" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20260901" />
   <link rel="manifest" href="./site.webmanifest?v=20260901" />
-  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=18f6d39ab2" />
+  <script src="./assets/js/main.js?v=8416ee6b5c" defer></script>
   <script type="module" src="./assets/js/versions.js"></script>
 </head>
 <body class="versions-page">
@@ -55,18 +56,23 @@
       <img class="brand-logo" src="./icon.png?v=20260901" width="48" height="48" alt="" />
       <span>
         <strong>银杏</strong>
-        <small>Yinxing Launcher</small>
+        <small>Yinxing</small>
       </span>
     </a>
 
-    <nav class="site-nav" aria-label="历史版本导航">
-      <a href="#latest">当前版本</a>
+    <button class="menu-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="打开导航" hidden>
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="历史版本导航">
+      <a href="./index.html">首页</a>
+      <a href="#latest" aria-current="location">当前版本</a>
       <a href="#all-releases">全部版本</a>
       <a href="./index.html#support-scope">支持范围</a>
     </nav>
 
-    <a class="header-download" data-latest-download href="./app-release.apk" download="银杏.apk">下载最新版</a>
+    <a class="header-download" data-latest-download href="./app-release.apk" download="银杏.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>下载最新版</a>
   </header>
+  <div class="download-status" role="status" data-download-status></div>
 
   <main id="main" class="versions-main">
     <section class="versions-summary" id="latest" aria-labelledby="versions-title">
@@ -76,43 +82,73 @@
       </div>
       <div class="versions-current" aria-label="当前版本信息">
         <span>当前稳定版</span>
-        <strong data-latest-version>v2.5.3</strong>
-        <time data-latest-date datetime="2026-12-11">2026.12.11</time>
-        <a class="button button-primary" data-latest-download href="./app-release.apk" download="银杏.apk">下载当前版本</a>
+        <strong data-latest-version>v2.6.0</strong>
+        <time data-latest-date datetime="2026-12-19">2026.12.19</time>
+        <a class="button button-primary" data-latest-download href="./app-release.apk" download="银杏.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>下载当前版本</a>
       </div>
     </section>
 
     <section class="release-ledger" id="all-releases" aria-labelledby="release-ledger-title">
       <div class="release-ledger-head">
         <h2 id="release-ledger-title">发布记录</h2>
-        <p><span data-release-count>26</span> 个正式版本，每页显示 5 个。<span data-release-sync aria-live="polite">正在同步 GitHub 发布记录。</span></p>
+        <p><span data-release-count>27</span> 个正式版本，<span data-release-page-size>当前显示全部版本</span>。<span data-release-sync aria-live="polite"></span><button class="retry" data-retry hidden>重试</button></p>
+        <label class="release-search" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" placeholder="搜索版本号或更新内容" aria-label="搜索版本号或更新内容" maxlength="80" />
+        </label>
       </div>
 
+      <p class="filter-result" role="status" data-filter-result></p>
       <ol class="release-list" data-release-list>
 
         <li>
           <article class="release-entry release-entry-current">
             <div class="release-meta">
-              <time datetime="2026-12-11">2026.12.11</time>
+              <time datetime="2026-12-19">2026.12.19</time>
               <span class="release-status">当前版本</span>
             </div>
             <div class="release-content">
+              <h3><span>v2.6.0</span> 家属设置、天气与联系人改版，稳定性加固</h3>
+              <p>家属设置、天气详情与城市管理、联系人编辑体验重新梳理；微信视频与来电继续加固，修复特定机型混淆崩溃。最终包完成一次真实微信邀请并自动返回首页，扬声器双重确认、原故障机与真实来电等仍待验证，详见发布说明。</p>
+              <ul>
+                <li>家属设置：首页双进度、概览卡片弹窗、1～30 秒接听滚轮、声音与媒体滑条</li>
+                <li>天气与城市：分区详情、来源标注、仅添加／添加并切换、定位重试与删除确认</li>
+                <li>联系人：头像居中、失败保留草稿、整行切换拨打、返回保留筛选</li>
+                <li>微信视频与来电：入口识别、找人流畅度、轻提示与来电窗口证据改进</li>
+                <li>稳定性：特定机型 R8 混淆崩溃修复、默认桌面按实际 HOME 解析、开屏广告识别补强</li>
+                <li>首页“银杏”恢复左上角小徽标，提示改为紧凑同色系小气泡</li>
+              </ul>
+            </div>
+            <div class="release-actions">
+              <a class="release-download" href="./app-release.apk" download="银杏.apk">下载 APK</a>
+              <a href="./release/v2.6.0.md">完整说明</a>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="release-entry">
+            <div class="release-meta">
+              <time datetime="2026-12-11">2026.12.11</time>
+            </div>
+            <div class="release-content">
               <h3><span>v2.5.3</span> 五路线调度、设置恢复与首页优化</h3>
-              <p>针对优化推出较晚，以及 v2.5.2 给部分用户带来的不佳体验，我们致歉。收到反馈后，结合脱敏诊断日志和现场复现优化微信视频路线调度与结束返回；同时修复设置恢复崩溃，新增默认关闭的暂停播放及最低音量保护，并改善反馈、天气和法律阅读。</p>
+              <p>收到部分用户关于微信视频入口与失败恢复的反馈后，结合脱敏诊断日志和现场复现完成五路优化；首页卡片与天气也按使用反馈改善。对应实机验收已完成，v2.5.3 已正式发布并上线。</p>
               <ul>
                 <li>五条独立入口，失败后安全换路并避免重复拨号</li>
                 <li>必要权限就绪时，发起视频后结束自动返回银杏</li>
                 <li>设置恢复不串用开关状态、不误写保存值</li>
                 <li>手动暂停已选播放器，独立设置三种最低音量</li>
-                <li>反馈逐条确认已读，天气滚动收起，法律阅读适配大字</li>
+                <li>反馈逐条确认已读，首页天气滚动收起，法律阅读适配大字</li>
               </ul>
             </div>
             <div class="release-actions">
-              <a class="release-download" href="./app-release.apk" download="银杏.apk">下载 APK</a>
+              <a class="release-download" href="https://github.com/bjfwan/yinxing/releases/download/v2.5.3/app-release.apk">下载 APK</a>
               <a href="./release/v2.5.3.md">完整说明</a>
             </div>
           </article>
         </li>
+
         <li>
           <article class="release-entry">
             <div class="release-meta">
@@ -134,6 +170,7 @@
             </div>
           </article>
         </li>
+
         <li>
           <article class="release-entry">
             <div class="release-meta">
@@ -159,6 +196,7 @@
             </div>
           </article>
         </li>
+
         <li>
           <article class="release-entry">
             <div class="release-meta">
@@ -177,10 +215,12 @@
               </ul>
             </div>
             <div class="release-actions">
-              <a class="release-download" href="./app-release.apk" download="银杏.apk">下载 APK</a>
+              <a class="release-download" href="https://github.com/bjfwan/yinxing/releases/download/v2.5.0/app-release.apk">下载 APK</a>
+              <a href="./release/v2.5.0.md">完整说明</a>
             </div>
           </article>
         </li>
+
         <li>
           <article class="release-entry">
             <div class="release-meta">
@@ -199,7 +239,7 @@
             </div>
             <div class="release-actions">
               <a class="release-download" href="https://github.com/bjfwan/yinxing/releases/download/v2.4.1/app-release.apk">下载 APK</a>
-              <a href="https://github.com/bjfwan/yinxing/releases/tag/v2.4.1" target="_blank" rel="noopener noreferrer">完整说明</a>
+              <a href="./release/v2.4.1.md">完整说明</a>
             </div>
           </article>
         </li>
@@ -223,7 +263,7 @@
             </div>
             <div class="release-actions">
               <a class="release-download" href="https://github.com/bjfwan/yinxing/releases/download/v2.4.0/app-release.apk">下载 APK</a>
-              <a href="https://github.com/bjfwan/yinxing/releases/tag/v2.4.0" target="_blank" rel="noopener noreferrer">完整说明</a>
+              <a href="./release/v2.4.0.md">完整说明</a>
             </div>
           </article>
         </li>
@@ -247,7 +287,7 @@
             </div>
             <div class="release-actions">
               <a class="release-download" href="https://github.com/bjfwan/yinxing/releases/download/v2.3.0/app-release.apk">下载 APK</a>
-              <a href="https://github.com/bjfwan/yinxing/releases/tag/v2.3.0" target="_blank" rel="noopener noreferrer">完整说明</a>
+              <a href="./release/v2.3.0.md">完整说明</a>
             </div>
           </article>
         </li>
@@ -268,7 +308,7 @@
             </div>
             <div class="release-actions">
               <a class="release-download" href="https://github.com/bjfwan/yinxing/releases/download/v2.2.0/app-release.apk">下载 APK</a>
-              <a href="https://github.com/bjfwan/yinxing/releases/tag/v2.2.0" target="_blank" rel="noopener noreferrer">完整说明</a>
+              <a href="./release/v2.2.0.md">完整说明</a>
             </div>
           </article>
         </li>
@@ -288,7 +328,7 @@
             </div>
             <div class="release-actions">
               <a class="release-download" href="https://github.com/bjfwan/yinxing/releases/download/v2.1.1/app-release.apk">下载 APK</a>
-              <a href="https://github.com/bjfwan/yinxing/releases/tag/v2.1.1" target="_blank" rel="noopener noreferrer">完整说明</a>
+              <a href="./release/v2.1.1.md">完整说明</a>
             </div>
           </article>
         </li>
@@ -308,7 +348,7 @@
             </div>
             <div class="release-actions">
               <a class="release-download" href="https://github.com/bjfwan/yinxing/releases/download/v2.1.0/app-release.apk">下载 APK</a>
-              <a href="https://github.com/bjfwan/yinxing/releases/tag/v2.1.0" target="_blank" rel="noopener noreferrer">完整说明</a>
+              <a href="./release/v2.1.0.md">完整说明</a>
             </div>
           </article>
         </li>
@@ -328,14 +368,16 @@
             </div>
             <div class="release-actions">
               <a class="release-download" href="https://github.com/bjfwan/yinxing/releases/download/v2.0.0/app-release.apk">下载 APK</a>
-              <a href="https://github.com/bjfwan/yinxing/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">完整说明</a>
+              <a href="./release/v2.0.0.md">完整说明</a>
             </div>
           </article>
         </li>
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-05-09">2026.05.09</time></div>
+            <div class="release-meta">
+              <time datetime="2026-05-09">2026.05.09</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.9.0</span> 微信自动化任务引擎</h3>
               <p>引入页面语义识别、联系人评分、任务恢复和失败样本回放，来电兼容性判断更集中。</p>
@@ -349,7 +391,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-05-07">2026.05.07</time></div>
+            <div class="release-meta">
+              <time datetime="2026-05-07">2026.05.07</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.8.1</span> 稳定性与隐私修正</h3>
               <p>加强微信视频异常恢复与诊断，设备标识改为应用内随机标识，并加入手动检查更新。</p>
@@ -363,7 +407,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-05-03">2026.05.03</time></div>
+            <div class="release-meta">
+              <time datetime="2026-05-03">2026.05.03</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.8.0</span> 微信链路与工程重构</h3>
               <p>修复无障碍节点泄漏，统一日志入口，拆分微信识别、失败诊断和设置控制代码。</p>
@@ -377,7 +423,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-05-01">2026.05.01</time></div>
+            <div class="release-meta">
+              <time datetime="2026-05-01">2026.05.01</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.7.2</span> 视频通话启动修复</h3>
               <p>修复微信视频入口任务栈异常，并补齐首页点击、页面打开和关闭的诊断日志。</p>
@@ -391,7 +439,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-04-30">2026.04.30</time></div>
+            <div class="release-meta">
+              <time datetime="2026-04-30">2026.04.30</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.7.1</span> 移除云端 Pro 链路</h3>
               <p>移除智能守护 Pro、AI Gateway 与激活体系，来电和视频通话回归更直接的本地流程。</p>
@@ -405,7 +455,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-04-28">2026.04.28</time></div>
+            <div class="release-meta">
+              <time datetime="2026-04-28">2026.04.28</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.7.0</span> 智能守护实验版本</h3>
               <p>曾加入智能守护、未知来电风险提醒和微信视频步骤辅助，这些云端能力已在下一版移除。</p>
@@ -419,7 +471,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-04-28">2026.04.28</time></div>
+            <div class="release-meta">
+              <time datetime="2026-04-28">2026.04.28</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.6.0</span> 架构与启动性能优化</h3>
               <p>重构主页、天气、联系人与来电链路，增加性能埋点、基准测试和持续集成。</p>
@@ -433,7 +487,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-04-26">2026.04.26</time></div>
+            <div class="release-meta">
+              <time datetime="2026-04-26">2026.04.26</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.5.0</span> 暗色模式与维护中心</h3>
               <p>加入三档主题、全局动效、联系人卡片优化和家属维护教程，并为低性能设备自动降级。</p>
@@ -447,7 +503,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-04-25">2026.04.25</time></div>
+            <div class="release-meta">
+              <time datetime="2026-04-25">2026.04.25</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.4.0</span> 联系人存储与诊断增强</h3>
               <p>统一电话和微信联系人存储，补齐来电诊断、天气并发保护与头像异常处理。</p>
@@ -461,7 +519,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-04-24">2026.04.24</time></div>
+            <div class="release-meta">
+              <time datetime="2026-04-24">2026.04.24</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.3.0</span> 联系人与主页稳定性修复</h3>
               <p>修复来电号码匹配和广播处理，改进联系人管理、应用拖拽与媒体缩略图。</p>
@@ -475,7 +535,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-04-23">2026.04.23</time></div>
+            <div class="release-meta">
+              <time datetime="2026-04-23">2026.04.23</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.2.2</span> 首页与联系人界面更新</h3>
               <p>统一主页和联系人视觉，修复默认启动器状态，并增强权限请求兼容性。</p>
@@ -489,7 +551,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-04-23">2026.04.23</time></div>
+            <div class="release-meta">
+              <time datetime="2026-04-23">2026.04.23</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.2.1</span> 启动性能优化</h3>
               <p>重新生成基线配置，优化低端设备冷启动、首页滑动与页面切换表现。</p>
@@ -503,7 +567,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-04-22">2026.04.22</time></div>
+            <div class="release-meta">
+              <time datetime="2026-04-22">2026.04.22</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.2.0</span> 崩溃收集与包名迁移</h3>
               <p>接入崩溃日志，应用包名迁移至 com.yinxing.launcher，并明确 Android 7.0+ 要求。</p>
@@ -517,7 +583,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-04-22">2026.04.22</time></div>
+            <div class="release-meta">
+              <time datetime="2026-04-22">2026.04.22</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.1.0</span> 显示大小与桌面切换</h3>
               <p>加入图标和文字缩放、取消默认桌面入口，并优化自动接听延迟调节。</p>
@@ -531,7 +599,9 @@
 
         <li>
           <article class="release-entry">
-            <div class="release-meta"><time datetime="2026-04-22">2026.04.22</time></div>
+            <div class="release-meta">
+              <time datetime="2026-04-22">2026.04.22</time>
+            </div>
             <div class="release-content">
               <h3><span>v1.0.0</span> 首个正式版本</h3>
               <p>提供桌面主页、应用管理、电话联系人、微信视频联系人和基础系统设置。</p>
@@ -548,13 +618,12 @@
         <p id="release-page-status" data-release-page-status aria-live="polite"></p>
         <nav class="release-pagination" data-release-pagination aria-label="版本列表分页"></nav>
       </div>
-      <noscript><p class="release-noscript">浏览器未启用脚本，当前显示全部版本。</p></noscript>
     </section>
 
     <aside class="versions-notice" aria-label="安装提醒">
       <strong>安装旧版本前</strong>
       <p>Android 通常不允许直接覆盖安装更低版本。请先备份需要保留的设置，再卸载当前版本。遇到问题可联系作者。</p>
-      <a href="mailto:2632507193@qq.com">联系作者</a>
+      <!--email_off--><a href="mailto:yinxing@722688.xyz">联系作者</a><!--/email_off-->
     </aside>
   </main>
 
@@ -567,9 +636,9 @@
       </span>
     </a>
     <div class="footer-links">
-      <a href="./index.html">官网首页</a>
-      <a href="mailto:2632507193@qq.com">联系作者</a>
+      <!--email_off--><a href="mailto:yinxing@722688.xyz">联系作者</a><!--/email_off-->
       <a href="https://github.com/bjfwan/yinxing" target="_blank" rel="noopener noreferrer">源码仓库</a>
+      <a href="./index.html">官网首页</a>
       <a href="./privacy.html">隐私政策</a>
       <a href="./terms.html">服务条款</a>
     </div>

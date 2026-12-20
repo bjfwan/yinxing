@@ -16,6 +16,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.webkit.WebView
 import com.yinxing.launcher.common.util.AccessibilityServiceMatcher
+import com.yinxing.launcher.common.util.NotificationReadiness
 import com.yinxing.launcher.common.util.PermissionUtil
 import org.json.JSONObject
 
@@ -50,9 +51,15 @@ data class LobsterDeviceState(
     val screenOn: Boolean,
     val appForeground: Boolean,
     val deviceDoze: Boolean,
-    val standbyBucket: Int
+    val standbyBucket: Int,
+    val overlayPermissionGranted: Boolean,
+    val locationPermissionGranted: Boolean,
+    val externalStoragePermissionGranted: Boolean,
+    val notificationReadiness: String,
+    val schemaVersion: Int = 1
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
+        put("schema_version", schemaVersion)
         put("sdk_int", sdkInt)
         put("manufacturer", manufacturer.take(80))
         put("brand", brand.take(80))
@@ -84,6 +91,10 @@ data class LobsterDeviceState(
         put("app_foreground", appForeground)
         put("doze", deviceDoze)
         put("standby_bucket", standbyBucket)
+        put("overlay_permission_granted", overlayPermissionGranted)
+        put("location_permission_granted", locationPermissionGranted)
+        put("external_storage_permission_granted", externalStoragePermissionGranted)
+        put("notification_readiness", notificationReadiness)
     }
 
     fun toLogLine(): String {
@@ -112,6 +123,10 @@ data class LobsterDeviceState(
             append("; 前台=").append(appForeground.yesOrNo())
             append("; Doze=").append(deviceDoze.yesOrNo())
             append("; 待机分组=").append(standbyBucket)
+            append("; 悬浮窗权限=").append(overlayPermissionGranted.yesOrNo())
+            append("; 定位权限=").append(locationPermissionGranted.yesOrNo())
+            append("; 外部存储权限=").append(externalStoragePermissionGranted.yesOrNo())
+            append("; 通知就绪=").append(notificationReadiness)
         }
     }
 
@@ -166,6 +181,12 @@ internal object LobsterDeviceStateCollector {
             Settings.Secure.getInt(appContext.contentResolver, "navigation_mode", -1)
         }.getOrDefault(-1).toNavigationMode()
         val sensorManager = appContext.getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+        val overlayPermissionGranted = runCatching { PermissionUtil.canDrawOverlays(appContext) }.getOrDefault(false)
+        val locationPermissionGranted = runCatching { PermissionUtil.hasLocationPermission(appContext) }.getOrDefault(false)
+        val externalStoragePermissionGranted =
+            runCatching { PermissionUtil.hasManageExternalStorage() }.getOrDefault(false)
+        val notificationReadiness =
+            runCatching { PermissionUtil.notificationReadiness(appContext) }.getOrNull().toWireReadiness()
 
         return LobsterDeviceState(
             sdkInt = Build.VERSION.SDK_INT,
@@ -205,7 +226,11 @@ internal object LobsterDeviceStateCollector {
             screenOn = screenOn,
             appForeground = appForeground,
             deviceDoze = deviceDoze,
-            standbyBucket = standbyBucket
+            standbyBucket = standbyBucket,
+            overlayPermissionGranted = overlayPermissionGranted,
+            locationPermissionGranted = locationPermissionGranted,
+            externalStoragePermissionGranted = externalStoragePermissionGranted,
+            notificationReadiness = notificationReadiness
         )
     }
 
@@ -221,5 +246,15 @@ internal object LobsterDeviceStateCollector {
         Configuration.ORIENTATION_LANDSCAPE -> "landscape"
         Configuration.ORIENTATION_SQUARE -> "square"
         else -> "unknown"
+    }
+
+    /** 读取失败时按"未知"上报，不假装已就绪，避免把读取异常误判为通知链路正常。 */
+    private fun NotificationReadiness?.toWireReadiness(): String = when (this) {
+        NotificationReadiness.READY -> "ready"
+        NotificationReadiness.POST_NOTIFICATIONS_MISSING -> "post_notifications_missing"
+        NotificationReadiness.APP_NOTIFICATIONS_DISABLED -> "app_notifications_disabled"
+        NotificationReadiness.CHANNEL_NOT_READY -> "channel_not_ready"
+        NotificationReadiness.FULL_SCREEN_INTENT_MISSING -> "full_screen_intent_missing"
+        null -> "unknown"
     }
 }

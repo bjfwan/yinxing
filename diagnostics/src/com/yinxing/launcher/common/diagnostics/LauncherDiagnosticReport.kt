@@ -20,7 +20,7 @@ data class LauncherDiagnosticSnapshot(
     val homeLongPressMode: String,
     val lowPerformanceMode: Boolean,
     val iconScale: Int,
-    val pendingReportCount: Int,
+    val pendingReportCount: Int?,
     val deviceState: String
 )
 
@@ -37,7 +37,8 @@ object LauncherDiagnosticReportFormatter {
         appendLine("长按拖动延迟：${snapshot.homeLongPressMode}")
         appendLine("减少动态效果：${snapshot.lowPerformanceMode.onOrOff()}")
         appendLine("首页显示大小：${snapshot.iconScale}%")
-        appendLine("待补传诊断：${snapshot.pendingReportCount} 条")
+        val pending = snapshot.pendingReportCount?.let { "$it 条" } ?: "暂时无法读取，请稍后重新导出"
+        appendLine("待补传诊断：$pending")
         appendLine(snapshot.deviceState)
         appendLine()
         append("隐私说明：不包含联系人、电话号码和聊天内容。")

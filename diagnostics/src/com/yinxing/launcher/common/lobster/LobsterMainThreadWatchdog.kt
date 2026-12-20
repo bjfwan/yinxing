@@ -130,16 +130,23 @@ object LobsterMainThreadWatchdog {
                         )
                     } else {
                         when (MainThreadStallSampleClassifier.classify(frames)) {
-                            MainThreadStallSample.ACTIONABLE -> LobsterClient.reportUsage(
-                                appContext,
-                                LobsterAnrEventFactory.from(
-                                    frames,
-                                    durationMs,
-                                    sample = MainThreadStallSample.ACTIONABLE,
-                                    screenOn = !deviceAsleep,
-                                    appForeground = appForeground
+                            MainThreadStallSample.ACTIONABLE -> {
+                                LobsterClient.reportUsage(
+                                    appContext,
+                                    LobsterAnrEventFactory.from(
+                                        frames,
+                                        durationMs,
+                                        sample = MainThreadStallSample.ACTIONABLE,
+                                        screenOn = !deviceAsleep,
+                                        appForeground = appForeground
+                                    )
                                 )
-                            )
+                                // 失败样本（诊断系统升级 P3）与上面的诊断事件并列上传，不互相替代。
+                                LobsterClient.reportUsage(
+                                    appContext,
+                                    AnrFailureReportFactory.create(AnrFailureSampleFactory.create(frames))
+                                )
+                            }
                             MainThreadStallSample.RECOVERED_IDLE -> LobsterClient.reportMetrics(
                                 appContext,
                                 listOf(STALL_IDLE_METRIC to durationMs)

@@ -12,10 +12,16 @@ data class LobsterCallEvidence(
     val completeCalled: Boolean = false,
     val startActivityCalled: Boolean = false,
     val foreground: LobsterForeground = LobsterForeground.UNKNOWN,
-    val reason: LobsterCallReason = LobsterCallReason.NONE
+    val reason: LobsterCallReason = LobsterCallReason.NONE,
+    val answerCorroborated: Boolean = false,
+    val answerDispatchUnknown: Boolean = false,
+    val answerGestureCancelled: Boolean = false
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("answer_sent", answerSent)
+        put("answer_corroborated", answerCorroborated)
+        put("answer_dispatch_unknown", answerDispatchUnknown)
+        put("answer_gesture_cancelled", answerGestureCancelled)
         put("call_window_seen", callWindowSeen)
         put("call_audio_seen", callAudioSeen)
         put("connection_confirmed", connectionConfirmed)

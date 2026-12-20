@@ -4,25 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>银杏 Yinxing | 给长辈一个更简单的 Android 首页</title>
-  <meta name="description" content="银杏是一款专为长辈设计的 Android 简洁桌面。大字、大图标、电话、微信视频、天气和常用应用都在第一屏。开源免费、无广告。" />
+  <meta name="description" content="银杏是一款专为长辈设计的 Android 简洁桌面。大字、大图标、电话、微信视频、天气和常用应用都在第一屏。永久免费、无广告。" />
   <meta name="keywords" content="老年人桌面,长辈手机桌面,大字体launcher,老人手机,简洁桌面,银杏,yinxing,Android launcher,老年模式" />
   <meta name="author" content="bjfwan" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#ecefeb" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141915" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="theme-color" content="#fcfdfe" />
   <link rel="canonical" href="https://yinxing.722688.xyz/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="银杏 | 给长辈一个更简单的 Android 首页" />
   <meta property="og:description" content="电话、微信视频、天气和常用应用，都放在一眼能懂的首页。" />
   <meta property="og:url" content="https://yinxing.722688.xyz/" />
-  <meta property="og:image" content="https://yinxing.722688.xyz/assets/images/yinxing-family-hero.png" />
+  <meta property="og:image" content="https://yinxing.722688.xyz/assets/images/yinxing-family-hero.jpg" />
   <meta property="og:image:alt" content="一位长辈与家人一起使用银杏 Android 桌面" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:site_name" content="银杏 Yinxing" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="银杏 | 给长辈一个更简单的 Android 首页" />
   <meta name="twitter:description" content="大字、大图标、少步骤，让长辈更简单地使用手机。" />
-  <meta name="twitter:image" content="https://yinxing.722688.xyz/assets/images/yinxing-family-hero.png" />
+  <meta name="twitter:image" content="https://yinxing.722688.xyz/assets/images/yinxing-family-hero.jpg" />
   <meta name="twitter:image:alt" content="一位长辈与家人一起使用银杏 Android 桌面" />
   <script type="application/ld+json">
   {
@@ -42,7 +42,7 @@
         "name": "银杏 Yinxing",
         "operatingSystem": "Android 7.0 or later",
         "applicationCategory": "UtilitiesApplication",
-        "softwareVersion": "2.5.3",
+        "softwareVersion": "2.6.0",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -51,7 +51,7 @@
         "description": "银杏是一款为长辈设计的 Android 简洁桌面，把电话、微信视频、天气和常用应用放在更容易理解的首页。",
         "downloadUrl": "https://github.com/bjfwan/yinxing/releases/latest/download/app-release.apk",
         "url": "https://yinxing.722688.xyz/",
-        "image": "https://yinxing.722688.xyz/assets/images/yinxing-family-hero.png",
+        "image": "https://yinxing.722688.xyz/assets/images/yinxing-family-hero.jpg",
         "isPartOf": {
           "@id": "https://yinxing.722688.xyz/#website"
         },
@@ -68,204 +68,318 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=20260901" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20260901" />
   <link rel="manifest" href="./site.webmanifest?v=20260901" />
-  <link rel="preload" as="image" type="image/webp" href="./assets/images/yinxing-family-hero.webp" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="./assets/images/ginkgo-atmosphere-v2.webp" />
-  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="preload" as="image" href="./assets/images/app-home.png?v=7ac3de4050" fetchpriority="high" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=18f6d39ab2" />
   <script src="./assets/vendor/gsap.min.js" defer></script>
   <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="./assets/js/main.js" defer></script>
+  <script src="./assets/js/capsule.js" defer></script>
+  <script src="./assets/js/main.js?v=8416ee6b5c" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <header class="site-header" data-hero-item>
+  <header class="site-header">
     <a class="brand" href="#top" aria-label="银杏首页">
       <img class="brand-logo" src="./icon.png?v=20260901" width="48" height="48" alt="" />
       <span>
         <strong>银杏</strong>
-        <small>Yinxing Launcher</small>
+        <small>Yinxing</small>
       </span>
     </a>
 
-    <nav class="site-nav" aria-label="主导航">
-      <a href="#experience">真实界面</a>
+    <button class="menu-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="打开导航" hidden>
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="#top" aria-current="location">首页</a>
+      <a href="#gallery">真实界面</a>
+      <a href="#try-it">先试试看</a>
       <a href="#family">家属设置</a>
-      <a href="#support-scope">支持范围</a>
-      <a href="#open-source">许可说明</a>
+      <a href="#matrix">支持范围</a>
+      <a href="#faq">常见问题</a>
+      <a href="./versions.html">历史版本</a>
     </nav>
 
-    <a class="header-download" href="./app-release.apk" download="银杏.apk">免费下载 APK</a>
+    <a class="header-download" href="./app-release.apk" download="银杏.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>免费下载 APK</a>
   </header>
+  <div class="download-status" role="status" data-download-status></div>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-intro">
         <div class="hero-copy">
-          <p class="eyebrow" data-hero-item>仅支持 Android 7+</p>
+          <p class="eyebrow" data-hero-item>“给爷爷做的简洁桌面”</p>
           <h1 id="hero-title" data-hero-item>
             <span class="hero-line hero-line-primary">让长辈用手机，</span>
-            <span class="hero-line hero-line-accent">不用再猜。</span>
+            <span class="hero-line hero-line-accent">更简单一点。<svg class="ink-stroke" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M5 16C81 0 212-5 311 12Q327 18 309 18C218 8 94 12 11 23Q-3 24 5 16Z" />
+            </svg></span>
           </h1>
-          <p class="hero-lede" data-hero-item>电话、微信视频、天气和常用应用，都放在一眼看清、一按就到的首页。</p>
+          <p class="hero-lede" data-hero-item>电话、微信视频、天气和常用应用，都在首页。<br />字大，看得清。步骤少，用得顺手。</p>
         </div>
         <div class="hero-actions" data-hero-item>
-          <a class="button button-primary" href="./app-release.apk" download="银杏.apk">免费下载 APK</a>
-          <a class="button button-secondary" href="#experience">查看真实界面</a>
-          <a class="hero-history-link" href="./versions.html">历史发布版本 <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="./app-release.apk" download="银杏.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>免费下载 APK</a>
+          <a class="button button-secondary" href="#gallery"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>查看真实界面</a>
+        </div>
+        <ul class="hero-trust" data-hero-item>
+          <li>Android 7.0+</li>
+          <li>无需注册</li>
+          <li>覆盖升级保留数据</li>
+          <li>
+            <button type="button" class="hero-sha" data-copy-sha="ec5be361f304c0ac554dacffc8d3b8d0f000bff503be9433b01c51937ac85224">
+              <span>SHA-256 校验</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-copy-icon><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+          </li>
+        </ul>
+        <div class="hero-meta" data-hero-item>
+          <span data-site-version>v2.6.0</span><span>仅支持 Android 7+</span>
+          <a class="hero-history-link" href="./versions.html">历史发布版本<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
         </div>
       </div>
 
       <div class="hero-media" data-hero-visual>
-        <img
-          class="hero-photo"
-          data-hero-photo
-          src="./assets/images/yinxing-family-hero.webp"
-          width="1536"
-          height="1024"
-          alt="一位长辈与家人一起使用手机"
-          fetchpriority="high"
-        />
+        <div class="hero-screen">
+          <span class="hero-screen-notch" aria-hidden="true"></span>
+          <img
+            class="hero-photo"
+            data-hero-photo
+            src="./assets/images/app-home.png?v=7ac3de4050"
+            width="1080"
+            height="2400"
+            alt="银杏大字首页真机截图"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-capsule" data-wechat-capsule aria-hidden="true"></div>
       </div>
     </section>
 
-    <section class="proof-strip" aria-label="产品特点" data-reveal>
-      <p><strong>一眼看清</strong><span>大字和大图标留在第一屏</span></p>
-      <p><strong>没有负担</strong><span>无账号、无广告，本地优先</span></p>
-      <p><strong>只做 Android</strong><span>Android 7 及以上，开源免费</span></p>
-    </section>
-
-    <section class="story section" aria-labelledby="story-title">
-      <div class="story-copy" data-reveal>
-        <h2 id="story-title">
-          <span class="heading-light">不是教老人适应手机，</span><br />
-          <strong class="heading-strong">是让手机适应老人。</strong>
-        </h2>
-        <p>字太小、入口太深、步骤太多，都会让一次普通操作变得困难。银杏把这些负担拿掉，只留下真正会用到的事情。</p>
+    <section class="proof-strip" aria-label="产品特点" data-reveal-group>
+      <div>
+        <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 35 15 9h2l11 26M8 26h16"/><path class="gold" d="M31 23c4-3 11-3 11 3v10m0-8c-15-2-13 12-3 7l3-3"/></svg>
+        <p><strong>大字大图标</strong><span>常用功能一眼看清</span></p>
       </div>
-      <div class="story-points" data-reveal-group>
-        <article>
-          <strong>一眼看清</strong>
-          <p>时间、天气、联系人和应用都有清楚层级。</p>
-        </article>
-        <article>
-          <strong>一步到达</strong>
-          <p>电话和微信视频直接放在首页，不再翻找。</p>
-        </article>
-        <article>
-          <strong>少点担心</strong>
-          <p>重要操作有文字提示，误触风险更低。</p>
-        </article>
+      <div>
+        <svg aria-hidden="true" viewBox="0 0 48 48"><rect x="4" y="10" width="27" height="28" rx="7"/><path d="m31 20 10-6q3-2 3 2v16q0 4-3 2l-10-6"/><path class="gold-fill" d="M17.5 31C-1 19 14 14 17.5 20 22 14 36 19 17.5 31Z"/></svg>
+        <p><strong>一键联系</strong><span>电话、微信视频更方便</span></p>
+      </div>
+      <div>
+        <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 4c6 5 12 7 17 8v10c0 10-7 17-17 22C14 39 7 32 7 22V12c5-1 11-3 17-8Z"/><path class="gold" d="m16 23 6 6 11-12"/></svg>
+        <p><strong>纯净无广告</strong><span>无需注册，装好就能用</span></p>
+      </div>
+      <div>
+        <svg aria-hidden="true" viewBox="0 0 48 48"><path class="gold" d="M24 16C23 0 6 4 12 13c2 3 7 3 12 3Zm0 0C25 0 42 4 36 13c-2 3-7 3-12 3Zm0 1v24"/><rect x="4" y="16" width="40" height="9" rx="2.5"/><path d="M8 25v13q0 4 4 4h24q4 0 4-4V25"/></svg>
+        <p><strong>永久免费</strong><span>没有会员和付费功能</span></p>
       </div>
     </section>
 
-    <section class="experience section" id="experience" aria-labelledby="experience-title" data-scroll-story>
+    <section class="gallery section" id="gallery" aria-labelledby="gallery-title">
       <div class="section-title" data-reveal>
-        <h2 id="experience-title">
-          <span class="heading-light">真实界面，</span><strong class="heading-strong">真实大字。</strong>
+        <h2 id="gallery-title">
+          <span class="heading-light">看看银杏的</span><strong class="heading-strong">真实界面</strong>
         </h2>
-        <p>下面都是银杏在 Android 真机上的实际画面。</p>
+        <p class="preview-note">银杏 v2.6.0 候选版真机截图（vivo V1938CT）<br />候选版尚未正式发布，当前下载仍为 v2.5.3。</p>
       </div>
 
-      <div class="experience-product" data-story-product>
-        <div class="story-copy-stack" aria-hidden="true">
-          <article class="story-copy-panel story-copy-home" data-story-copy>
-            <h3>首页只放常用入口</h3>
-            <p>电话、微信视频、时间和天气，一眼就能看见。</p>
-          </article>
-          <article class="story-copy-panel story-copy-settings" data-story-copy>
-            <h3>设置交给家属</h3>
-            <p>联系人、首页应用和来电保障，集中在一个地方。</p>
-          </article>
-          <article class="story-copy-panel story-copy-contacts" data-story-copy>
-            <h3>联系人更好找</h3>
-            <p>电话、微信视频和首页应用，按长辈的习惯提前放好。</p>
-          </article>
-        </div>
-
-        <div class="screen-stage" data-screen-stage>
-          <figure class="screen-card screen-card-featured" data-story-screen data-tilt-card>
-            <img src="./assets/images/app-home.png" width="1080" height="2400" loading="lazy" alt="银杏大字首页" />
-            <figcaption>首页只放常用入口</figcaption>
-          </figure>
-          <figure class="screen-card screen-card-secondary screen-card-settings" data-story-screen data-tilt-card>
-            <img src="./assets/images/family-settings.png" width="1080" height="2400" loading="lazy" alt="银杏家属设置页面" />
-            <figcaption>家属统一管理设置</figcaption>
-          </figure>
-          <figure class="screen-card screen-card-secondary screen-card-contacts" data-story-screen data-tilt-card>
-            <img src="./assets/images/contacts-home.png" width="1080" height="2400" loading="lazy" alt="银杏管理联系人页面" />
-            <figcaption>联系人和应用更好找</figcaption>
-          </figure>
-        </div>
+      <div class="gallery-tabs" role="tablist" aria-label="选择查看范围" data-reveal>
+        <button type="button" id="gallery-tab-all" role="tab" aria-selected="true" aria-controls="gallery-grid" data-gallery-tab="all">全部 6 景</button>
+        <button type="button" id="gallery-tab-elder" role="tab" aria-selected="false" aria-controls="gallery-grid" data-gallery-tab="elder">长辈日常</button>
+        <button type="button" id="gallery-tab-family" role="tab" aria-selected="false" aria-controls="gallery-grid" data-gallery-tab="family">家属配置</button>
       </div>
+
+      <div class="gallery-grid" id="gallery-grid" role="tabpanel" data-gallery-grid data-reveal-group>
+        <button type="button" class="gallery-item" data-gallery-index="0" data-gallery-group="elder" data-gallery-all aria-label="放大查看：首页只放常用入口">
+          <img src="./assets/images/screens/home.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏大字首页" />
+          <span>首页只放常用入口</span>
+        </button>
+        <button type="button" class="gallery-item" data-gallery-index="1" data-gallery-group="elder" data-gallery-all aria-label="放大查看：天气带水墨山水插画">
+          <img src="./assets/images/screens/weather.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏天气详情" />
+          <span>天气带水墨山水插画</span>
+        </button>
+        <button type="button" class="gallery-item" data-gallery-index="2" data-gallery-group="elder" data-gallery-all aria-label="放大查看：电话联系人一目了然">
+          <img src="./assets/images/screens/calls.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏电话通话记录" />
+          <span>电话联系人一目了然</span>
+        </button>
+        <button type="button" class="gallery-item" data-gallery-index="3" data-gallery-group="elder" aria-label="放大查看：联系人大头像好找人">
+          <img src="./assets/images/screens/contacts.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏联系人管理" />
+          <span>联系人大头像好找人</span>
+        </button>
+        <button type="button" class="gallery-item" data-gallery-index="4" data-gallery-group="family" data-gallery-all aria-label="放大查看：字号与显示随时调整">
+          <img src="./assets/images/screens/display.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏显示与字号设置" />
+          <span>字号与显示随时调整</span>
+        </button>
+        <button type="button" class="gallery-item" data-gallery-index="5" data-gallery-group="family" data-gallery-all aria-label="放大查看：家属配置清单，一项项勾">
+          <img src="./assets/images/screens/family-checklist.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏家属配置清单" />
+          <span>家属配置清单，一项项勾</span>
+        </button>
+        <button type="button" class="gallery-item" data-gallery-index="6" data-gallery-group="family" aria-label="放大查看：设置总览，双进度一眼看完">
+          <img src="./assets/images/screens/settings-overview.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏设置总览" />
+          <span>设置总览，双进度一眼看完</span>
+        </button>
+        <button type="button" class="gallery-item" data-gallery-index="7" data-gallery-group="family" data-gallery-all aria-label="放大查看：初心，给爷爷做的简洁桌面">
+          <img src="./assets/images/screens/about.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏关于页面" />
+          <span>初心：给爷爷做的简洁桌面</span>
+        </button>
+      </div>
+    </section>
+
+    <dialog class="gallery-viewer" data-gallery-viewer aria-labelledby="gallery-viewer-title">
+      <form method="dialog" class="viewer-toolbar">
+        <strong id="gallery-viewer-title" data-gallery-viewer-caption></strong>
+        <button type="submit" aria-label="关闭大图" autofocus>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+        </button>
+      </form>
+      <div class="gallery-viewer-body" tabindex="0" role="region" aria-label="真机截图，可上下滚动，左右方向键翻页">
+        <button type="button" class="gallery-viewer-nav gallery-viewer-prev" data-gallery-prev aria-label="上一张">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <img data-gallery-viewer-image width="1080" height="2400" alt="" />
+        <button type="button" class="gallery-viewer-nav gallery-viewer-next" data-gallery-next aria-label="下一张">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="gallery-viewer-footer">
+        <span data-gallery-viewer-count>第 1 / 8 张</span>
+        <button type="button" class="text-link" data-gallery-jump="5">家属配置清单</button>
+      </div>
+    </dialog>
+
+    <section class="try-it section" id="try-it" aria-labelledby="try-it-title">
+      <div class="section-title" data-reveal>
+        <h2 id="try-it-title">
+          <span class="heading-light">不用装机，</span><strong class="heading-strong">先试试看</strong>
+        </h2>
+        <p>下面是简化演示，不是真机截屏；实际界面以真机为准。点一点，感受卡片数量和字号怎么影响长辈看到的画面。</p>
+      </div>
+      <div class="try-it-stage" data-reveal data-sandbox-mount></div>
     </section>
 
     <section class="family section" id="family" aria-labelledby="family-title">
       <div class="family-visual" data-reveal>
-        <img
-          src="./assets/images/family-settings-dialog.png"
-          width="1080"
-          height="2400"
-          loading="lazy"
-          alt="银杏家属设置提示框"
-        />
+        <a class="screen-link" data-view-screen href="./assets/images/family-settings-dialog.png?v=af20b5b27f" aria-label="放大查看家属设置入口">
+          <img src="./assets/images/family-settings-dialog.png?v=af20b5b27f" width="1080" height="2400" loading="lazy" decoding="async" alt="家属设置页面，同时露出电话与微信视频两类来电接听开关" />
+        </a>
       </div>
       <div class="family-copy" data-reveal>
         <h2 id="family-title">
-          <span class="heading-light">老人只管用，</span><br />
-          <strong class="heading-strong">家属负责设置。</strong>
+          <span class="heading-light">10 分钟，</span><br />
+          <strong class="heading-strong">家人帮忙设好。</strong>
         </h2>
-        <p>联系人、首页应用、自动接听、权限和显示模式都集中在家属设置中。长辈平时不需要进入。</p>
-        <ul>
-          <li><strong>联系人</strong><span>提前放好常用家人</span></li>
-          <li><strong>首页应用</strong><span>只留下真正会打开的应用</span></li>
-          <li><strong>来电保障</strong><span>按需设置自动接听与提醒</span></li>
-        </ul>
+        <p>在首页双击「银杏」，再点「继续设置」。整个过程大概十分钟，家人在旁边操作就行，长辈不用自己摸索。</p>
+        <ol class="family-timeline" data-reveal-group>
+          <li>
+            <strong class="step-num">1</strong>
+            <div>
+              <strong>双击「银杏」<span class="step-time">约 30 秒</span></strong>
+              <p>在首页双击银杏小徽标，进入家属设置。</p>
+            </div>
+          </li>
+          <li>
+            <strong class="step-num">2</strong>
+            <div>
+              <strong>放好常用联系人<span class="step-time">约 3 分钟</span></strong>
+              <p>把家人和常联系的人加进来，首页只留真正会打开的应用。</p>
+            </div>
+          </li>
+          <li>
+            <strong class="step-num">3</strong>
+            <div>
+              <strong>调好字号与声音<span class="step-time">约 4 分钟</span></strong>
+              <p>按长辈的习惯调整字体大小、来电接听（电话 + 微信视频）和通话声音保护。</p>
+            </div>
+          </li>
+          <li>
+            <strong class="step-num">4</strong>
+            <div>
+              <strong>过一遍使用前检查<span class="step-time">约 2 分钟</span></strong>
+              <p>确认权限和默认设置都已完成，再把手机交给长辈。</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="support-scope section" id="support-scope" aria-labelledby="support-scope-title">
-      <div class="support-scope-intro" data-reveal>
-        <h2 id="support-scope-title">
-          <span class="heading-light">哪些已经能用，</span><br />
-          <strong class="heading-strong">哪些还在验证。</strong>
+    <section class="matrix section" id="matrix" aria-labelledby="matrix-title">
+      <div class="section-title" data-reveal>
+        <h2 id="matrix-title">
+          <span class="heading-light">诚实说，</span><strong class="heading-strong">银杏能做到什么程度</strong>
         </h2>
-        <p>已实现不等于所有 Android 机型都已验证。这里按当前实际进度说明。</p>
+        <p>不同手机和微信版本的表现可能有差异。安装后，建议陪长辈试一次常用功能。</p>
       </div>
-      <div class="support-scope-list" data-reveal-group>
-        <article>
-          <strong>可以直接使用</strong>
-          <p>桌面、天气、电话联系人、视频联系人、应用管理和家属设置。</p>
-        </article>
-        <article>
-          <strong>指定设备已验证</strong>
-          <p>微信视频主动拨号已在 vivo V2285A、Android 15、微信 8.0.66 上跑通；微信语音 / 视频来电自动接听与通话声音辅助已在 vivo V1938CT、Android 10、微信 8.0.79 上验证，更多机型仍在验证。</p>
-        </article>
-        <article>
-          <strong>仍需扩充验证</strong>
-          <p>系统电话自动接听已完成软件适配，仍需真实 SIM 与更多厂商 ROM 验证。</p>
-        </article>
-        <article>
-          <strong>当前不支持</strong>
-          <p>远程协助、云同步和 iOS。</p>
-        </article>
+      <div class="matrix-grid" data-reveal-group>
+        <div class="matrix-col matrix-capability">
+          <h3>功能与支持范围</h3>
+          <div class="support-scope-list">
+            <article>
+              <strong>可以直接使用</strong>
+              <p>桌面、天气、电话联系人、视频联系人、应用管理和家属设置。</p>
+            </article>
+            <article>
+              <strong>指定设备已验证</strong>
+              <p>微信视频主动拨号已在 vivo V2285A、Android 15、微信 8.0.66 上跑通；微信语音 / 视频来电自动接听与通话声音辅助已在 vivo V1938CT、Android 10、微信 8.0.79 上验证，更多机型仍在验证。</p>
+            </article>
+            <article>
+              <strong>仍需扩充验证</strong>
+              <p>系统电话自动接听已完成软件适配，仍需真实 SIM 与更多厂商 ROM 验证。</p>
+            </article>
+            <article>
+              <strong>当前不支持</strong>
+              <p>远程协助、云同步和 iOS。</p>
+            </article>
+          </div>
+        </div>
+        <div class="matrix-col matrix-fit">
+          <h3>适不适合你</h3>
+          <div class="fit-grid">
+            <article class="fit-yes">
+              <strong>适合这样用</strong>
+              <ul>
+                <li>想给家里长辈换一个更简单的安卓桌面</li>
+                <li>长辈的手机功能太多，常用的电话、微信视频反而不好找</li>
+                <li>希望不用每次都跑一趟，也能帮忙把设置调好</li>
+              </ul>
+            </article>
+            <article class="fit-no">
+              <strong>暂时不适合</strong>
+              <ul>
+                <li>使用的是 iPhone 或其他 iOS 设备</li>
+                <li>需要远程协助或多设备云同步</li>
+                <li>手机厂商系统限制较多，部分功能可能仍需等待验证</li>
+              </ul>
+            </article>
+          </div>
+          <h3>每一版的四道门槛</h3>
+          <ol class="gate-list">
+            <li><strong>1</strong><p><span>自动化回归两轮一致</span>功能测试要连续跑两轮、结果完全一致才算通过。</p></li>
+            <li><strong>2</strong><p><span>核心功能真机冒烟</span>电话、微信视频这类核心功能会装到真机走一遍。</p></li>
+            <li><strong>3</strong><p><span>发布说明公开可查</span>改了什么、哪些还在验证，都写进<a href="./versions.html">历史版本</a>。</p></li>
+            <li><strong>4</strong><p><span>问题留痕，继续跟进</span>验证中发现的问题记下来，放进下一版继续跟。</p></li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <section class="open-source section" id="open-source" aria-labelledby="open-source-title" data-reveal>
       <div>
         <h2 id="open-source-title">
-          <span class="heading-light">简单，</span><strong class="heading-strong">也应该透明。</strong>
+          <span class="heading-light">免费承诺与</span><strong class="heading-strong">许可说明</strong>
         </h2>
         <p>银杏无广告、无账号，承诺永不收费。许可分版本：v2.3.0 及以前的源代码按 GNU GPL v3 公开，允许使用、修改、分发和商业使用（分发时须按许可要求保持同许可开源并提供完整对应源代码）；v2.4.0 起源码不再公开，只提供免费 APK。</p>
       </div>
       <a class="button button-secondary" href="https://github.com/bjfwan/yinxing" target="_blank" rel="noopener noreferrer">查看 GitHub</a>
     </section>
 
-    <section class="faq section" aria-labelledby="faq-title">
+    <section class="faq section" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title" data-reveal>
-        <span class="heading-light">安装前，</span><br /><strong class="heading-strong">可能想知道。</strong>
+        <span class="heading-light">安装前的</span><strong class="heading-strong">常见问题</strong>
       </h2>
       <div class="faq-list" data-reveal>
+        <details>
+          <summary>怎样把银杏设为手机首页？</summary>
+          <p>在安卓手机上下载并安装银杏，按提示选择默认桌面。也可以在系统设置中搜索「默认应用」，进入「桌面」或「主屏幕应用」选择银杏。</p>
+        </details>
         <details>
           <summary>会替换手机里的系统功能吗？</summary>
           <p>不会。银杏只是新的 Android 首页，电话、微信和其他应用仍然使用手机原有能力。</p>
@@ -276,7 +390,7 @@
         </details>
         <details>
           <summary>需要注册账号或付费吗？</summary>
-          <p>不需要。银杏免费下载、无广告，承诺永不收费、不设付费功能；源码开放范围见 GitHub 的 LICENSING 说明。</p>
+          <p>不需要。银杏免费下载、无广告，承诺永不收费、不设付费功能；详情见<a href="#open-source">许可说明</a>。</p>
         </details>
         <details>
           <summary>支持 iPhone 或 iOS 吗？</summary>
@@ -294,11 +408,23 @@
         <p>仅支持 Android 7 及以上系统。下载安装后，将银杏设为默认桌面即可。</p>
       </div>
       <div class="download-actions">
-        <a class="button button-primary" href="./app-release.apk" download="银杏.apk">免费下载 APK</a>
+        <a class="button button-primary" href="./app-release.apk" download="银杏.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>免费下载 APK</a>
         <a class="text-link" href="https://github.com/bjfwan/yinxing/releases/latest/download/app-release.apk" target="_blank" rel="noopener noreferrer">GitHub 备用下载</a>
       </div>
     </section>
   </main>
+
+  <dialog class="screen-viewer" data-screen-viewer aria-labelledby="viewer-title">
+    <form method="dialog" class="viewer-toolbar">
+      <strong id="viewer-title"></strong>
+      <button type="submit" aria-label="关闭大图" autofocus>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+      </button>
+    </form>
+    <div class="viewer-body" tabindex="0" role="region" aria-label="开发版截图，可上下滚动">
+      <img width="1080" height="2400" alt="" />
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="#top" aria-label="返回银杏首页">
@@ -309,7 +435,7 @@
       </span>
     </a>
     <div class="footer-links">
-      <a href="mailto:yinxing@722688.xyz">联系作者</a>
+      <!--email_off--><a href="mailto:yinxing@722688.xyz">联系作者</a><!--/email_off-->
       <a href="https://github.com/bjfwan/yinxing" target="_blank" rel="noopener noreferrer">源码仓库</a>
       <a href="./versions.html">历史版本</a>
       <a href="./privacy.html">隐私政策</a>

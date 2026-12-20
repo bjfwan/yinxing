@@ -73,7 +73,8 @@ internal class LobsterFileDeliveryStore(
     private var reports = emptyList<LobsterPendingReport>()
     private var audit = emptyList<LobsterDeliveryAudit>()
     private var cooldowns = emptyMap<LobsterDeliveryKind, Long>()
-    @Volatile var cachedCount: Int = 0
+    // 读到有效快照前保持未知，只有确认空队列时才向导出报告提供 0。
+    @Volatile var cachedCount: Int? = null
         private set
 
     @Synchronized
@@ -85,12 +86,24 @@ internal class LobsterFileDeliveryStore(
     @Synchronized
     override fun enqueue(report: LobsterPendingReport): Boolean {
         load()
-        val updated = LobsterPendingReportQueue.add(reports, report, LobsterPendingReportQueue.CAPACITY)
-        val evicted = reports.filter { old -> updated.none { it.id == old.id } }
-            .map { LobsterDeliveryAudit(it.id, "evicted", System.currentTimeMillis()) }
+        val nextAudit = audit.toMutableList()
+        val updated = stageReport(reports, report, nextAudit)
+        save(updated, nextAudit)
+        return updated.any { it.id == report.id }
+    }
+
+    private fun stageReport(
+        current: List<LobsterPendingReport>,
+        report: LobsterPendingReport,
+        nextAudit: MutableList<LobsterDeliveryAudit>
+    ): List<LobsterPendingReport> {
+        val updated = LobsterPendingReportQueue.add(current, report, LobsterPendingReportQueue.CAPACITY)
+        val now = System.currentTimeMillis()
+        current.filter { old -> updated.none { it.id == old.id } }
+            .mapTo(nextAudit) { LobsterDeliveryAudit(it.id, "evicted", now) }
         val accepted = updated.any { it.id == report.id }
-        save(updated, audit + evicted + LobsterDeliveryAudit(report.id, if (accepted) "queued" else "capacity_rejected", System.currentTimeMillis()))
-        return accepted
+        nextAudit += LobsterDeliveryAudit(report.id, if (accepted) "queued" else "capacity_rejected", now)
+        return updated
     }
 
     @Synchronized
@@ -132,21 +145,25 @@ internal class LobsterFileDeliveryStore(
     fun migrateLegacy(context: Context, generation: String, allowed: Boolean) {
         if (LobsterAtomicStorage.read(context, KEY_STATE, databaseName) != null) return
         val prefs = context.getSharedPreferences("lobster_pending_reports", Context.MODE_PRIVATE)
-        val legacy = runCatching { JSONArray(prefs.getString("reports", null) ?: "[]") }.getOrDefault(JSONArray())
+        // delivery_state 也是迁移完成标记。逐条提交会让中断后的重试跳过剩余条目。
+        load()
+        var next = reports
+        val nextAudit = audit.toMutableList()
         if (allowed) {
+            val legacy = runCatching { JSONArray(prefs.getString("reports", null) ?: "[]") }.getOrDefault(JSONArray())
             for (index in 0 until minOf(legacy.length(), LobsterPendingReportQueue.CAPACITY)) {
                 val row = legacy.optJSONObject(index) ?: continue
                 val body = runCatching { JSONObject(row.optString("payload")) }.getOrNull() ?: continue
                 val id = row.optString("id").takeIf { it.isNotBlank() } ?: continue
                 body.remove("physical_device_id")
                 body.put("delivery_id", id)
-                enqueue(LobsterPendingReport(id, row.optString("endpoint"), body.toString(),
+                val report = LobsterPendingReport(id, row.optString("endpoint"), body.toString(),
                     priority = if (body.optString("event_level") == "error") LobsterDeliveryPriority.CRITICAL else LobsterDeliveryPriority.NORMAL,
-                    consentGeneration = generation))
+                    consentGeneration = generation)
+                next = stageReport(next, report, nextAudit)
             }
         }
-        load()
-        save(reports, audit)
+        save(next, nextAudit)
         check(prefs.edit().remove("reports").commit()) { "legacy queue cleanup failed" }
     }
 
@@ -158,7 +175,11 @@ internal class LobsterFileDeliveryStore(
     private fun load() {
         if (loaded) return
         val source = LobsterAtomicStorage.read(context, KEY_STATE, databaseName)
-        if (source == null) { loaded = true; return }
+        if (source == null) {
+            cachedCount = 0
+            loaded = true
+            return
+        }
         check(source.toByteArray(Charsets.UTF_8).size <= 8 * 1024 * 1024) { "delivery store exceeds limit" }
         val json = runCatching { JSONObject(source) }.getOrElse {
             LobsterAtomicStorage.write(context, KEY_STATE, null, databaseName)

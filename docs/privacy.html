@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="银杏隐私政策：说明银杏如何处理联系人、电话、位置、诊断信息及相关权限。" />
-  <meta name="theme-color" content="#ecefeb" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141915" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="theme-color" content="#fcfdfe" />
   <link rel="canonical" href="https://yinxing.722688.xyz/privacy" />
   <title>隐私政策｜银杏</title>
   <link rel="icon" href="./favicon.ico?v=20260901" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=20260901" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20260901" />
   <link rel="manifest" href="./site.webmanifest?v=20260901" />
-  <link rel="stylesheet" href="./assets/css/legal.css?v=20261207b" />
+  <link rel="stylesheet" href="./assets/css/legal.css?v=0a8aa27ba6" />
 </head>
 <body id="page-top">
   <a class="skip-link" href="#legal-content">跳到正文</a>
@@ -33,7 +33,7 @@
       </div>
       <dl class="legal-meta" aria-label="文档日期">
         <div><dt>首次生效</dt><dd><time data-legal-effective datetime="2026-08-28">2026 年 8 月 28 日</time></dd></div>
-        <div><dt>最近更新</dt><dd><time data-legal-updated datetime="2026-12-10">2026 年 12 月 10 日</time></dd></div>
+        <div><dt>最近更新</dt><dd><time data-legal-updated datetime="2026-12-15">2026 年 12 月 15 日</time></dd></div>
       </dl>
     </div>
 
@@ -64,9 +64,10 @@
 
       <article class="legal-card" id="legal-content" tabindex="-1" aria-label="隐私政策正文">
         <aside class="legal-updates" id="document-updates" tabindex="-1" aria-labelledby="updates-title">
-          <div class="legal-update-heading"><h2 id="updates-title">本次更新</h2><time datetime="2026-12-10">2026 年 12 月 10 日</time></div>
+          <div class="legal-update-heading"><h2 id="updates-title">本次更新</h2><time datetime="2026-12-15">2026 年 12 月 15 日</time></div>
           <p>首次生效日期保持不变。本次核对并澄清以下说明：</p>
           <ul class="legal-update-list">
+            <li><a href="#information">天气查询</a>与<a href="#third-parties">第三方天气服务</a>：说明银杏网关如何借助地区码或坐标查询预报、匹配气象灾害预警，以及安装验证与缓存期限。</li>
             <li><a href="#information">暂停播放与声音保护</a>：补充默认关闭、媒体会话授权、本地处理及音量规则；不读取其他应用通知正文，不上传媒体会话列表。</li>
             <li><a href="#permissions">位置权限</a>与<a href="#third-parties">第三方定位</a>：区分定位查询与数据贡献，说明可能并行发起的请求。</li>
             <li><a href="#information">诊断与反馈</a>、<a href="#retention">保存与删除</a>：说明上报默认开启、可随时关闭，并补充队列清理和反馈查询凭据的影响。</li>
@@ -77,6 +78,11 @@
             <div class="legal-revision-body">
               <p class="legal-history-note">旧文仅供对照；以下为主要修改节选，完整内容见各节正文。</p>
               <div class="legal-comparison">
+                <h3>天气查询通过银杏网关</h3>
+                <p class="legal-before"><span>原文节选</span><del>查询参数发送给相应天气或定位服务。</del></p>
+                <p><span class="legal-after-label">现行说明</span>银杏通过腾讯云 EdgeOne 上的网关查询城市和天气。能准确识别所选地区时，网关可按地区码或地区中心坐标查询预报，另行匹配官方气象灾害预警。使用当前位置或其他坐标查询时，网关按 0.05° 网格向 Open-Meteo 查询。安装私钥仅保存在本机。定位查询与数据贡献仍按原说明处理。</p>
+              </div>
+              <div class="legal-comparison">
                 <h3>媒体会话与通话音量</h3>
                 <p class="legal-before"><span>原文节选</span><del>自动接听并尝试打开免提、把通话音量调到最大；只处理微信应用的通知。</del></p>
                 <p><span class="legal-after-label">现行说明</span>来电功能仍只处理微信通知；用户另行开启暂停播放后，复用通知使用权访问媒体会话，列表仅在本机处理。通话音量按声音保护和原通话声音辅助设置处理，免提独立控制。</p>
@@ -84,7 +90,7 @@
               <div class="legal-comparison">
                 <h3>日期分开记录</h3>
                 <p class="legal-before"><span>原文</span><del>更新及生效日期 2026 年 11 月 30 日</del></p>
-                <p><span class="legal-after-label">现行说明</span>首次生效：2026 年 8 月 28 日；最近更新：2026 年 12 月 10 日。</p>
+                <p><span class="legal-after-label">现行说明</span>首次生效：2026 年 8 月 28 日；最近更新：2026 年 12 月 15 日。</p>
               </div>
               <div class="legal-comparison">
                 <h3>定位查询与贡献分别说明</h3>
@@ -183,11 +189,11 @@
               <summary><span class="disclosure-label"><span class="disclosure-title">天气</span><span class="disclosure-description">城市、位置与天气缓存</span></span><span class="disclosure-action" aria-hidden="true"><span class="disclosure-open">展开</span><span class="disclosure-close">收起</span></span></summary>
               <dl>
                 <dt>处理的信息</dt>
-                <dd>手动填写的城市，或经授权取得的位置坐标，精度取决于系统授权与定位来源；定位查询可能使用附近 WiFi 接入点标识（BSSID）、信号强度和基站标识。开启“定位数据贡献”时，还会提交真实定位得到的坐标、精度、时间及附近 WiFi 与基站观测</dd>
+                <dd>手动填写的城市、对应的行政区划代码和地区中心坐标，或经授权取得的位置坐标，精度取决于系统授权与定位来源；天气网关还会处理本次安装随机生成的公钥及其摘要、短期令牌、请求时间和随机数，以及建立连接所需的 IP 地址。定位查询可能使用附近 WiFi 接入点标识（BSSID）、信号强度和基站标识。开启“定位数据贡献”时，还会提交真实定位得到的坐标、精度、时间及附近 WiFi 与基站观测</dd>
                 <dt>用途与方式</dt>
-                <dd>查询城市、当前位置和天气预报，保存近期天气缓存；定位数据贡献用于向公共定位数据库提交观测，改进定位精度。定位查询与贡献上报是独立用途，关闭贡献不会关闭定位查询</dd>
+                <dd>查询城市、当前位置和天气预报，保存近期天气缓存。城市与天气查询先经过银杏天气网关。对能准确匹配的所选地区，网关可按行政区查询和缓存预报，并在天气详情页按地区码匹配气象灾害预警。其他预报请求或需要切换到 Open-Meteo 时，网关按 0.05° 网格处理坐标并缓存结果。安装密钥签名与短期令牌用于验证请求，IP 的加盐摘要、请求随机数和计数用于限流及防重放。定位数据贡献用于向公共定位数据库提交观测，改进定位精度。定位查询与贡献上报是独立用途，关闭贡献不会关闭定位查询</dd>
                 <dt>保存位置</dt>
-                <dd>城市和缓存保存在设备本地；查询参数发送给相应天气或定位服务；贡献数据提交给公共定位库（beaconDB），数据进入公共领域</dd>
+                <dd>城市和缓存保存在设备本地。天气请求由腾讯云 EdgeOne 中国大陆服务上的银杏网关处理；私钥仅保存在本机 Android Keystore、不上传，令牌只在应用进程内存中保存。网关保存临时安全状态和查询缓存，期限见第 5 节；定位查询仍发送给相应定位服务，贡献数据提交给公共定位库（beaconDB），数据进入公共领域</dd>
               </dl>
             </details>
             <details class="legal-disclosure">
@@ -260,7 +266,10 @@
           <h2>4. 联网与第三方服务 <a class="legal-change-label" href="#document-updates">本次修订</a></h2>
           <p>银杏没有广告或商业统计 SDK。以下联网服务只在对应功能中使用：</p>
           <ul>
-            <li><strong>Open-Meteo：</strong>接收城市名称或坐标，用于城市查询和天气预报。其服务器可能位于中国大陆境外；不同意时请勿使用天气功能。</li>
+            <li><strong>腾讯云 EdgeOne（银杏天气网关 yinxing.fanshipu.top）：</strong>在中国大陆处理城市与天气查询、安装公钥验证、请求签名、限流及防重放，并缓存查询结果。网关不向天气提供方传递安装公钥、令牌或用户的 IP 请求头；云服务提供方仍会处理建立连接所必需的网络信息。</li>
+            <li><strong>百度地图、腾讯位置服务、心知天气</strong>可按网关配置提供地区预报。百度地图和腾讯位置服务接收行政区划代码，心知天气接收内置的地区中心坐标。网关可能因数据缺失、访问额度或网络问题按顺序切换服务。</li>
+            <li><strong>中国气象局气象灾害预警</strong>由世界气象组织（WMO）转发。启用这项服务时，网关读取全国公开订阅，按所选地区匹配并获取相关预警原文。WMO 可能在境外处理网关请求，可从所请求的公告了解对应地区。网关不会转发手机的定位坐标或安装标识。</li>
+            <li><strong>Open-Meteo：</strong>经银杏网关接收城市名称或按 0.05° 网格处理的坐标，用于城市查询和天气预报。其服务器可能位于中国大陆境外；不同意时请勿使用天气功能。</li>
             <li><strong>BigDataCloud 逆地理：</strong>在系统地理编码不可用时接收坐标，用于把位置换算成城市名称。</li>
             <li><strong>beaconDB 公共定位库：</strong>定位查询接收设备附近的 WiFi 接入点标识、信号强度与基站标识，换算位置；请求可能与系统定位、IP 定位并行发起。另一个独立用途是“定位数据贡献”：开启后，会提交真实定位成功时的坐标、精度、时间及附近 WiFi 与基站观测，数据进入公共领域。贡献默认开启，可在“设置 → 高级设置 → 定位数据贡献”中随时关闭；关闭只停止贡献上报，不会关闭定位查询。贡献内容不含联系人、账号或手机自身的设备标识，但无线接入点和基站标识与其位置仍会提交给 beaconDB。</li>
             <li><strong>IP 定位服务（ipwho.is / api.ip.sb）：</strong>依据网络出口 IP 估算城市和位置，作为定位结果的备用来源；请求可能在其他定位结果返回前发起，不表示一定会采用 IP 定位结果。</li>
@@ -275,6 +284,7 @@
           <h2>5. 保存期限与删除 <a class="legal-change-label" href="#document-updates">本次修订</a></h2>
           <ul>
             <li>设备本地的联系人、头像、紧急联系人、天气缓存、设置和微信视频示教路线，一般保存到你在应用中重置相关规则、清除应用数据或卸载应用。启用系统云备份时，部分本地数据可能由 Android 备份服务按系统设置处理。</li>
+            <li>天气令牌有效期为 30 分钟。网关的预报缓存最多可用 15 分钟，城市查询缓存可用 24 小时。预警订阅和详情最多缓存 2 分钟，过期或已确认解除的预警停止展示。为防止旧预警再次出现，网关会短期保留公告编号和解除状态。网关临时安全状态和查询缓存的每次写入均设置 24 小时逻辑有效期，超过后不再读取；持续使用的计数和状态可能被刷新。物理删除按后续访问触发分页清理，没有访问时可能延后，不承诺在 24 小时内完成物理删除。清除应用数据或卸载应用不会立即清除网关已有的临时数据；本机密钥由 Android Keystore 管理，卸载后不恢复。</li>
             <li>待发送的诊断报告发送成功后会从本地队列移除；队列最多保留 50 条，并受总容量限制，单条内容过大时不会入队。超限时优先移除较低优先级的旧记录。待发送队列和反馈查询凭据不参与系统备份；关闭诊断日志上报后停止后续发送，并清理待发送队列。</li>
             <li>日志服务按服务端接收时间执行定期清理：普通日志保存 30 天，异常日志和原始性能指标保存 90 天。法律另有要求或处理争议确有必要时，可能在必要范围内延长保存。</li>
           </ul>

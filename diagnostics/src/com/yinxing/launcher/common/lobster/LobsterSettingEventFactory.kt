@@ -252,10 +252,14 @@ object LobsterSettingEventFactory {
         eventType = LobsterEventType.OPERATION
     )
 
-    fun defaultLauncherResult(enabled: Boolean) = permissionGuidanceResult(
+    fun defaultLauncherResult(
+        enabled: Boolean,
+        evidence: LobsterPermissionEvidence = LobsterPermissionEvidence.SETTINGS_RETURN,
+    ) = permissionGuidanceResult(
         targetLabel = "默认桌面",
         action = "set_default_launcher",
         outcome = if (enabled) LobsterPermissionGuidanceOutcome.GRANTED else LobsterPermissionGuidanceOutcome.NOT_GRANTED,
+        evidence = evidence,
     )
 
     fun autoAnswerDelayChanged() = operation(
