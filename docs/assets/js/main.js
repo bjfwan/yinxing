@@ -3,12 +3,30 @@
   const toggle = document.querySelector("[data-nav-toggle]")
   const nav = document.querySelector("#site-nav")
   const status = document.querySelector("[data-download-status]")
+  const scrollProgress = document.querySelector("[data-scroll-progress] span")
   let animateActiveNav
   let animateNavMenu
   let animateViewerOpen
   let animateViewerClose
   let viewerTrigger
   let viewerClosing = false
+  let scrollFrame = 0
+  const updateScrollProgress = () => {
+    scrollFrame = 0
+    if (!scrollProgress) return
+    header?.classList.toggle("is-scrolled", window.scrollY > 28)
+    const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+    scrollProgress.style.transform = `scaleX(${Math.min(1, window.scrollY / scrollable)})`
+  }
+  const requestScrollProgress = () => {
+    if (!scrollProgress || scrollFrame) return
+    scrollFrame = requestAnimationFrame(updateScrollProgress)
+  }
+  if (scrollProgress) {
+    updateScrollProgress()
+    window.addEventListener("scroll", requestScrollProgress, { passive: true })
+    window.addEventListener("resize", requestScrollProgress)
+  }
 
   if (header && nav && toggle) {
     const isOpen = () => toggle.getAttribute("aria-expanded") === "true"
@@ -165,86 +183,78 @@
     })
   }
 
-  // ---------- 真实界面图鉴：分段切换 + 弹窗翻阅（全 8 张循环） ----------
-  const galleryGrid = document.querySelector("[data-gallery-grid]")
-  if (galleryGrid) {
-    const items = [...galleryGrid.querySelectorAll(".gallery-item")]
-    const tabs = [...document.querySelectorAll("[data-gallery-tab]")]
+  // ---------- 真实界面图鉴：功能目录切换 + 截图放大查看 ----------
+  const gallery = document.querySelector("[data-gallery]")
+  if (gallery) {
+    const items = [...gallery.querySelectorAll("[data-gallery-item]")]
+    const galleryImage = gallery.querySelector("[data-gallery-image]")
+    const galleryTitle = gallery.querySelector("[data-gallery-title]")
+    const galleryDescription = gallery.querySelector("[data-gallery-description]")
+    const galleryIndex = gallery.querySelector("[data-gallery-index]")
+    const galleryOpen = gallery.querySelector("[data-gallery-open]")
     const dialog = document.querySelector("[data-gallery-viewer]")
     const dialogImage = dialog?.querySelector("[data-gallery-viewer-image]")
     const dialogCaption = dialog?.querySelector("[data-gallery-viewer-caption]")
     const dialogCount = dialog?.querySelector("[data-gallery-viewer-count]")
-    const prevButton = dialog?.querySelector("[data-gallery-prev]")
-    const nextButton = dialog?.querySelector("[data-gallery-next]")
+    const dialogPrevButton = dialog?.querySelector("[data-gallery-prev]")
+    const dialogNextButton = dialog?.querySelector("[data-gallery-next]")
     const jumpButton = dialog?.querySelector("[data-gallery-jump]")
-    let currentIndex = 0
+    let activeIndex = 0
+    let dialogIndex = 0
     let galleryTrigger = null
 
-    function applyFilter(group) {
-      items.forEach(item => {
-        const matches = group === "all" ? item.hasAttribute("data-gallery-all") : item.dataset.galleryGroup === group
-        item.hidden = !matches
-      })
+    function setActive(index) {
+      if (!items.length) return
+      activeIndex = (index + items.length) % items.length
+      const item = items[activeIndex]
+      const title = item.dataset.title || "银杏功能界面"
+      if (galleryImage) {
+        galleryImage.src = item.dataset.src || ""
+        galleryImage.alt = item.dataset.alt || title
+      }
+      if (galleryTitle) galleryTitle.textContent = title
+      if (galleryDescription) galleryDescription.textContent = item.dataset.description || ""
+      if (galleryIndex) galleryIndex.textContent = String(activeIndex + 1).padStart(2, "0")
+      galleryOpen?.setAttribute("aria-label", "放大查看：" + title)
+      items.forEach((entry, position) => entry.setAttribute("aria-pressed", String(position === activeIndex)))
     }
 
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach(other => { other.setAttribute("aria-selected", "false"); other.tabIndex = -1 })
-        tab.setAttribute("aria-selected", "true")
-        tab.tabIndex = 0
-        applyFilter(tab.dataset.galleryTab)
-      })
-      tab.tabIndex = index === 0 ? 0 : -1
-      tab.addEventListener("keydown", event => {
-        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return
-        event.preventDefault()
-        let nextIndex = index
-        if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length
-        if (event.key === "Home") nextIndex = 0
-        if (event.key === "End") nextIndex = tabs.length - 1
-        tabs[nextIndex].focus()
-        tabs[nextIndex].click()
-      })
-    })
-    applyFilter("all")
+    setActive(0)
+    items.forEach((item, index) => item.addEventListener("click", () => setActive(index)))
 
     function renderDialog(index) {
       if (!items.length) return
-      currentIndex = (index + items.length) % items.length
-      const item = items[currentIndex]
-      const sourceImage = item.querySelector("img")
+      dialogIndex = (index + items.length) % items.length
+      const item = items[dialogIndex]
+      const title = item.dataset.title || "银杏功能界面"
       if (dialogImage) {
-        dialogImage.src = sourceImage.currentSrc || sourceImage.src
-        dialogImage.alt = sourceImage.alt
+        dialogImage.src = item.dataset.src || ""
+        dialogImage.alt = item.dataset.alt || title
       }
-      if (dialogCaption) dialogCaption.textContent = item.querySelector("span")?.textContent ?? ""
-      if (dialogCount) dialogCount.textContent = `第 ${currentIndex + 1} / ${items.length} 张`
+      if (dialogCaption) dialogCaption.textContent = title
+      if (dialogCount) dialogCount.textContent = "第 " + (dialogIndex + 1) + " / " + items.length + " 张"
+      setActive(dialogIndex)
       if (jumpButton) {
         const targetIndex = Number(jumpButton.getAttribute("data-gallery-jump"))
-        jumpButton.disabled = currentIndex === targetIndex
+        jumpButton.disabled = dialogIndex === targetIndex
       }
     }
 
     if (dialog?.showModal) {
-      items.forEach((item, index) => {
-        item.setAttribute("aria-haspopup", "dialog")
-        item.addEventListener("click", () => {
-          galleryTrigger = item
-          renderDialog(index)
-          dialog.showModal()
-        })
+      galleryOpen?.addEventListener("click", () => {
+        galleryTrigger = galleryOpen
+        renderDialog(activeIndex)
+        dialog.showModal()
       })
-      prevButton?.addEventListener("click", () => renderDialog(currentIndex - 1))
-      nextButton?.addEventListener("click", () => renderDialog(currentIndex + 1))
+      dialogPrevButton?.addEventListener("click", () => renderDialog(dialogIndex - 1))
+      dialogNextButton?.addEventListener("click", () => renderDialog(dialogIndex + 1))
       dialog.addEventListener("keydown", event => {
-        if (event.key === "ArrowLeft") { event.preventDefault(); renderDialog(currentIndex - 1) }
-        else if (event.key === "ArrowRight") { event.preventDefault(); renderDialog(currentIndex + 1) }
+        if (event.key === "ArrowLeft") { event.preventDefault(); renderDialog(dialogIndex - 1) }
+        else if (event.key === "ArrowRight") { event.preventDefault(); renderDialog(dialogIndex + 1) }
       })
       jumpButton?.addEventListener("click", () => {
         if (jumpButton.disabled) return
         renderDialog(Number(jumpButton.getAttribute("data-gallery-jump")))
-        // 跳转后按钮会被禁用，浏览器会把焦点甩到 body，方向键就失灵了，这里手动接回弹窗内
         dialog.querySelector(".gallery-viewer-body")?.focus()
       })
       dialog.addEventListener("close", () => {
@@ -253,223 +263,8 @@
       dialog.addEventListener("click", event => {
         if (event.target === dialog) dialog.close()
       })
-    } else {
-      items.forEach(item => { item.hidden = false })
     }
-  }
-
-  // ---------- 先试试看：互动迷你桌面沙盒（纯前端演示，不是真机截图） ----------
-  const sandboxMount = document.querySelector("[data-sandbox-mount]")
-  if (sandboxMount) buildSandbox(sandboxMount)
-
-  function buildSandbox(root) {
-    const CONTACTS = ["女儿", "儿子", "张医生"]
-    const APPS = [
-      { label: "微信", icon: "M4 12a8 8 0 1 1 7 7.94V21l-2.6-1.56A8 8 0 0 1 4 12Z" },
-      { label: "电话", icon: "M6 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2Z" },
-      { label: "相机", icon: "M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Zm8 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" },
-      { label: "健康", icon: "M12 20S4 15 4 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20Z" }
-    ]
-    const SCALE = { standard: 1, large: 1.25, xlarge: 1.5 }
-
-    const demo = document.createElement("section")
-    demo.className = "sandbox-demo"
-    demo.setAttribute("aria-label", "先试试看互动演示")
-
-    const controls = document.createElement("div")
-    controls.className = "sandbox-controls"
-
-    function controlGroup(labelText, options, defaultValue, onSelect) {
-      const group = document.createElement("div")
-      group.className = "sandbox-control-group"
-      const span = document.createElement("span")
-      span.textContent = labelText
-      const row = document.createElement("div")
-      row.className = "sandbox-control-row"
-      row.setAttribute("role", "group")
-      row.setAttribute("aria-label", labelText)
-      const buttons = options.map(option => {
-        const button = document.createElement("button")
-        button.type = "button"
-        button.textContent = option.label
-        button.setAttribute("aria-pressed", String(option.value === defaultValue))
-        button.addEventListener("click", () => {
-          buttons.forEach(other => other.setAttribute("aria-pressed", "false"))
-          button.setAttribute("aria-pressed", "true")
-          onSelect(option.value)
-        })
-        row.appendChild(button)
-        return button
-      })
-      group.appendChild(span)
-      group.appendChild(row)
-      return group
-    }
-
-    const phone = document.createElement("div")
-    phone.className = "sandbox-phone"
-    const screen = document.createElement("div")
-    screen.className = "sandbox-screen"
-    screen.dataset.weather = "shown"
-
-    const logo = document.createElement("button")
-    logo.type = "button"
-    logo.className = "sandbox-logo"
-    logo.textContent = "银杏"
-    logo.setAttribute("aria-label", "银杏徽标，双击或按回车进入家属设置演示")
-
-    const statusLine = document.createElement("div")
-    statusLine.className = "sandbox-statusline"
-    const time = document.createElement("span")
-    time.className = "sandbox-time"
-    time.textContent = "14:46"
-    const weather = document.createElement("span")
-    weather.className = "sandbox-weather"
-    weather.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H6a4 4 0 0 1-1-7.87A5.5 5.5 0 0 1 15.9 9H16a4 4 0 0 1 1.5 7.7"/></svg><span>多云 18&deg;</span>'
-    statusLine.appendChild(time)
-    statusLine.appendChild(weather)
-
-    const cardsWrap = document.createElement("div")
-    cardsWrap.className = "sandbox-cards"
-    function renderCards(count) {
-      cardsWrap.dataset.count = String(count)
-      cardsWrap.innerHTML = ""
-      CONTACTS.slice(0, count).forEach(name => {
-        const card = document.createElement("div")
-        card.className = "sandbox-card"
-        const avatar = document.createElement("span")
-        avatar.className = "sandbox-card-avatar"
-        avatar.textContent = name.slice(0, 1)
-        const nameEl = document.createElement("span")
-        nameEl.className = "sandbox-card-name"
-        nameEl.textContent = name
-        card.appendChild(avatar)
-        card.appendChild(nameEl)
-        cardsWrap.appendChild(card)
-      })
-    }
-    renderCards(2)
-
-    const appsWrap = document.createElement("div")
-    appsWrap.className = "sandbox-apps"
-    APPS.forEach(app => {
-      const item = document.createElement("div")
-      item.className = "sandbox-app"
-      const icon = document.createElement("span")
-      icon.className = "sandbox-app-icon"
-      icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${app.icon}"/></svg>`
-      const label = document.createElement("span")
-      label.className = "sandbox-app-label"
-      label.textContent = app.label
-      item.appendChild(icon)
-      item.appendChild(label)
-      appsWrap.appendChild(item)
-    })
-
-    screen.appendChild(logo)
-    screen.appendChild(statusLine)
-    screen.appendChild(cardsWrap)
-    screen.appendChild(appsWrap)
-    phone.appendChild(screen)
-
-    const fallbackLink = document.createElement("a")
-    fallbackLink.href = "#family"
-    fallbackLink.className = "sandbox-fallback-link"
-    fallbackLink.textContent = "或点击这里进入家属设置"
-
-    const note = document.createElement("p")
-    note.className = "sandbox-note"
-    note.textContent = "以下为简化演示，实际界面以真机为准。"
-
-    controls.appendChild(controlGroup("卡片数量", [
-      { label: "1 张卡片", value: 1 }, { label: "2 张卡片", value: 2 }, { label: "3 张卡片", value: 3 }
-    ], 2, renderCards))
-    controls.appendChild(controlGroup("字号", [
-      { label: "标准", value: "standard" }, { label: "较大", value: "large" }, { label: "特大", value: "xlarge" }
-    ], "standard", value => { screen.style.setProperty("--mini-scale", String(SCALE[value])) }))
-
-    const weatherToggleGroup = document.createElement("div")
-    weatherToggleGroup.className = "sandbox-toggle-row"
-    const weatherLabel = document.createElement("span")
-    weatherLabel.id = "sandbox-weather-toggle-label"
-    weatherLabel.textContent = "收起天气"
-    const weatherSwitch = document.createElement("button")
-    weatherSwitch.type = "button"
-    weatherSwitch.className = "sandbox-switch"
-    weatherSwitch.setAttribute("role", "switch")
-    weatherSwitch.setAttribute("aria-checked", "false")
-    weatherSwitch.setAttribute("aria-labelledby", "sandbox-weather-toggle-label")
-    weatherSwitch.addEventListener("click", () => {
-      const next = weatherSwitch.getAttribute("aria-checked") !== "true"
-      weatherSwitch.setAttribute("aria-checked", String(next))
-      screen.dataset.weather = next ? "hidden" : "shown"
-    })
-    weatherToggleGroup.appendChild(weatherLabel)
-    weatherToggleGroup.appendChild(weatherSwitch)
-    controls.appendChild(weatherToggleGroup)
-    controls.appendChild(note)
-
-    demo.appendChild(controls)
-    demo.appendChild(phone)
-    root.appendChild(demo)
-    root.appendChild(fallbackLink)
-
-    // ---------- 双击（或触屏两次点击 300ms 内）徽标，弹出防误触确认框 ----------
-    const overlay = document.createElement("div")
-    overlay.className = "sandbox-dialog-overlay"
-    overlay.hidden = true
-    overlay.innerHTML = `
-      <div class="sandbox-dialog-card" role="alertdialog" aria-modal="true" aria-labelledby="sandbox-dialog-title">
-        <div class="sandbox-dialog-head">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.32 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-          <strong id="sandbox-dialog-title">要进入家属设置吗？</strong>
-        </div>
-        <p>这里只是演示：真实产品里，这一步会打开字号、联系人和来电接听等设置。</p>
-        <div class="sandbox-dialog-actions">
-          <button type="button" class="sandbox-dialog-cancel">取消</button>
-          <button type="button" class="sandbox-dialog-continue">继续</button>
-        </div>
-      </div>`
-    root.appendChild(overlay)
-
-    let dialogOpen = false
-    let lastTriggerFocus = null
-    function openSandboxDialog() {
-      if (dialogOpen) return
-      dialogOpen = true
-      lastTriggerFocus = document.activeElement
-      overlay.hidden = false
-      overlay.querySelector(".sandbox-dialog-cancel").focus()
-    }
-    function closeSandboxDialog() {
-      if (!dialogOpen) return
-      dialogOpen = false
-      overlay.hidden = true
-      if (lastTriggerFocus?.focus) lastTriggerFocus.focus()
-    }
-    overlay.querySelector(".sandbox-dialog-cancel").addEventListener("click", closeSandboxDialog)
-    overlay.querySelector(".sandbox-dialog-continue").addEventListener("click", closeSandboxDialog)
-    overlay.addEventListener("click", event => { if (event.target === overlay) closeSandboxDialog() })
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && dialogOpen) closeSandboxDialog()
-    })
-
-    let lastTouchTap = 0
-    logo.addEventListener("dblclick", openSandboxDialog)
-    logo.addEventListener("touchend", () => {
-      const now = Date.now()
-      if (now - lastTouchTap < 300) openSandboxDialog()
-      lastTouchTap = now
-    })
-    logo.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault()
-        openSandboxDialog()
-      }
-    })
-  }
-
-  // ---------- 微信视频悬浮胶囊（Hero 装饰性演示，自动循环播放） ----------
+  }  // ---------- 微信视频悬浮胶囊（Hero 装饰性演示，自动循环播放） ----------
   const capsuleMount = document.querySelector("[data-wechat-capsule]")
   if (capsuleMount && typeof window.initWeChatCapsule === "function") {
     window.initWeChatCapsule(capsuleMount, { playback: "loop" })

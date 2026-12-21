@@ -70,10 +70,11 @@
   <link rel="manifest" href="./site.webmanifest?v=20260901" />
   <link rel="preload" as="image" href="./assets/images/app-home.png?v=7ac3de4050" fetchpriority="high" />
   <link rel="stylesheet" href="./assets/css/style.css?v=18f6d39ab2" />
+  <link rel="stylesheet" href="./assets/css/home-redesign.css?v=a3298462b3d4" />
   <script src="./assets/vendor/gsap.min.js" defer></script>
   <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="./assets/js/capsule.js" defer></script>
-  <script src="./assets/js/main.js?v=8416ee6b5c" defer></script>
+  <script src="./assets/js/main.js?v=4b8591bc2cf9" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -93,15 +94,14 @@
     <nav class="site-nav" id="site-nav" aria-label="主导航">
       <a href="#top" aria-current="location">首页</a>
       <a href="#gallery">真实界面</a>
-      <a href="#try-it">先试试看</a>
       <a href="#family">家属设置</a>
-      <a href="#matrix">支持范围</a>
       <a href="#faq">常见问题</a>
       <a href="./versions.html">历史版本</a>
     </nav>
 
     <a class="header-download" href="./app-release.apk" download="银杏.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>免费下载 APK</a>
   </header>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"><span></span></div>
   <div class="download-status" role="status" data-download-status></div>
 
   <main id="main">
@@ -140,7 +140,6 @@
 
       <div class="hero-media" data-hero-visual>
         <div class="hero-screen">
-          <span class="hero-screen-notch" aria-hidden="true"></span>
           <img
             class="hero-photo"
             data-hero-photo
@@ -150,8 +149,8 @@
             alt="银杏大字首页真机截图"
             fetchpriority="high"
           />
+          <div class="hero-capsule" data-wechat-capsule aria-hidden="true"></div>
         </div>
-        <div class="hero-capsule" data-wechat-capsule aria-hidden="true"></div>
       </div>
     </section>
 
@@ -177,50 +176,44 @@
     <section class="gallery section" id="gallery" aria-labelledby="gallery-title">
       <div class="section-title" data-reveal>
         <h2 id="gallery-title">
-          <span class="heading-light">看看银杏的</span><strong class="heading-strong">真实界面</strong>
+          <span class="heading-light">常用功能，</span><strong class="heading-strong">一眼看懂</strong>
         </h2>
-        <p class="preview-note">银杏 v2.6.0 候选版真机截图（vivo V1938CT）<br />候选版尚未正式发布，当前下载仍为 v2.5.3。</p>
+        <p class="preview-note">银杏 v2.6.0 真机界面，拍摄于 vivo V1938CT。选择功能查看实际页面。</p>
       </div>
 
-      <div class="gallery-tabs" role="tablist" aria-label="选择查看范围" data-reveal>
-        <button type="button" id="gallery-tab-all" role="tab" aria-selected="true" aria-controls="gallery-grid" data-gallery-tab="all">全部 6 景</button>
-        <button type="button" id="gallery-tab-elder" role="tab" aria-selected="false" aria-controls="gallery-grid" data-gallery-tab="elder">长辈日常</button>
-        <button type="button" id="gallery-tab-family" role="tab" aria-selected="false" aria-controls="gallery-grid" data-gallery-tab="family">家属配置</button>
-      </div>
+      <div class="gallery-showcase" data-gallery>
+        <div class="gallery-directory" role="group" aria-label="银杏功能目录" data-reveal>
+          <button type="button" class="gallery-directory-item" data-gallery-item data-src="./assets/images/screens/home.png" data-alt="银杏大字首页" data-title="桌面首页" data-description="电话、微信视频与常用应用，集中在首页。" aria-pressed="true">
+            <span class="gallery-directory-number" aria-hidden="true">01</span><strong>桌面首页</strong><span class="gallery-directory-detail">常用入口集中摆放</span>
+          </button>
+          <button type="button" class="gallery-directory-item" data-gallery-item data-src="./assets/images/screens/weather.png" data-alt="银杏天气详情" data-title="天气与预报" data-description="当地天气、温度变化和未来预报，顺手查看。" aria-pressed="false">
+            <span class="gallery-directory-number" aria-hidden="true">02</span><strong>天气与预报</strong><span class="gallery-directory-detail">天气信息更清楚</span>
+          </button>
+          <button type="button" class="gallery-directory-item" data-gallery-item data-src="./assets/images/screens/calls.png" data-alt="银杏电话通话记录" data-title="电话联系人" data-description="联系人头像、姓名和通话记录，字号清楚易认。" aria-pressed="false">
+            <span class="gallery-directory-number" aria-hidden="true">03</span><strong>电话联系人</strong><span class="gallery-directory-detail">找人和回拨更方便</span>
+          </button>
+          <button type="button" class="gallery-directory-item" data-gallery-item data-src="./assets/images/screens/display.png" data-alt="银杏显示与字号设置" data-title="字号与显示" data-description="按长辈的视力与使用习惯，调整文字大小。" aria-pressed="false">
+            <span class="gallery-directory-number" aria-hidden="true">04</span><strong>字号与显示</strong><span class="gallery-directory-detail">按需要调整大小</span>
+          </button>
+          <button type="button" class="gallery-directory-item" data-gallery-item data-src="./assets/images/screens/family-checklist.png" data-alt="银杏家属配置清单" data-title="家属设置" data-description="家人协助设置接听方式、声音保护和常用入口。" aria-pressed="false">
+            <span class="gallery-directory-number" aria-hidden="true">05</span><strong>家属设置</strong><span class="gallery-directory-detail">陪长辈一次设好</span>
+          </button>
+          <button type="button" class="gallery-directory-item" data-gallery-item data-src="./assets/images/screens/about.png" data-alt="银杏关于页面" data-title="关于银杏" data-description="银杏从为家人做一个简洁桌面的想法开始。" aria-pressed="false">
+            <span class="gallery-directory-number" aria-hidden="true">06</span><strong>关于银杏</strong><span class="gallery-directory-detail">为什么做这款桌面</span>
+          </button>
+        </div>
 
-      <div class="gallery-grid" id="gallery-grid" role="tabpanel" data-gallery-grid data-reveal-group>
-        <button type="button" class="gallery-item" data-gallery-index="0" data-gallery-group="elder" data-gallery-all aria-label="放大查看：首页只放常用入口">
-          <img src="./assets/images/screens/home.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏大字首页" />
-          <span>首页只放常用入口</span>
-        </button>
-        <button type="button" class="gallery-item" data-gallery-index="1" data-gallery-group="elder" data-gallery-all aria-label="放大查看：天气带水墨山水插画">
-          <img src="./assets/images/screens/weather.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏天气详情" />
-          <span>天气带水墨山水插画</span>
-        </button>
-        <button type="button" class="gallery-item" data-gallery-index="2" data-gallery-group="elder" data-gallery-all aria-label="放大查看：电话联系人一目了然">
-          <img src="./assets/images/screens/calls.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏电话通话记录" />
-          <span>电话联系人一目了然</span>
-        </button>
-        <button type="button" class="gallery-item" data-gallery-index="3" data-gallery-group="elder" aria-label="放大查看：联系人大头像好找人">
-          <img src="./assets/images/screens/contacts.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏联系人管理" />
-          <span>联系人大头像好找人</span>
-        </button>
-        <button type="button" class="gallery-item" data-gallery-index="4" data-gallery-group="family" data-gallery-all aria-label="放大查看：字号与显示随时调整">
-          <img src="./assets/images/screens/display.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏显示与字号设置" />
-          <span>字号与显示随时调整</span>
-        </button>
-        <button type="button" class="gallery-item" data-gallery-index="5" data-gallery-group="family" data-gallery-all aria-label="放大查看：家属配置清单，一项项勾">
-          <img src="./assets/images/screens/family-checklist.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏家属配置清单" />
-          <span>家属配置清单，一项项勾</span>
-        </button>
-        <button type="button" class="gallery-item" data-gallery-index="6" data-gallery-group="family" aria-label="放大查看：设置总览，双进度一眼看完">
-          <img src="./assets/images/screens/settings-overview.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏设置总览" />
-          <span>设置总览，双进度一眼看完</span>
-        </button>
-        <button type="button" class="gallery-item" data-gallery-index="7" data-gallery-group="family" data-gallery-all aria-label="放大查看：初心，给爷爷做的简洁桌面">
-          <img src="./assets/images/screens/about.png" width="1080" height="2400" loading="lazy" decoding="async" alt="银杏关于页面" />
-          <span>初心：给爷爷做的简洁桌面</span>
-        </button>
+        <div class="gallery-display" data-reveal>
+          <div class="gallery-display-copy">
+            <span class="gallery-kicker">真实界面 <i aria-hidden="true">/</i> <span data-gallery-index>01</span></span>
+            <h3 data-gallery-title>桌面首页</h3>
+            <p data-gallery-description>电话、微信视频与常用应用，集中在首页。</p>
+            <span class="gallery-device-note">vivo V1938CT <i aria-hidden="true">·</i> Android</span>
+          </div>
+          <button type="button" class="gallery-screen" data-gallery-open aria-haspopup="dialog" aria-label="放大查看：桌面首页">
+            <img data-gallery-image src="./assets/images/screens/home.png" width="1080" height="2400" decoding="async" alt="银杏大字首页" />
+          </button>
+        </div>
       </div>
     </section>
 
@@ -241,20 +234,10 @@
         </button>
       </div>
       <div class="gallery-viewer-footer">
-        <span data-gallery-viewer-count>第 1 / 8 张</span>
-        <button type="button" class="text-link" data-gallery-jump="5">家属配置清单</button>
+        <span data-gallery-viewer-count>第 1 / 6 张</span>
+        <button type="button" class="text-link" data-gallery-jump="4">家属配置清单</button>
       </div>
     </dialog>
-
-    <section class="try-it section" id="try-it" aria-labelledby="try-it-title">
-      <div class="section-title" data-reveal>
-        <h2 id="try-it-title">
-          <span class="heading-light">不用装机，</span><strong class="heading-strong">先试试看</strong>
-        </h2>
-        <p>下面是简化演示，不是真机截屏；实际界面以真机为准。点一点，感受卡片数量和字号怎么影响长辈看到的画面。</p>
-      </div>
-      <div class="try-it-stage" data-reveal data-sandbox-mount></div>
-    </section>
 
     <section class="family section" id="family" aria-labelledby="family-title">
       <div class="family-visual" data-reveal>
@@ -301,66 +284,6 @@
       </div>
     </section>
 
-    <section class="matrix section" id="matrix" aria-labelledby="matrix-title">
-      <div class="section-title" data-reveal>
-        <h2 id="matrix-title">
-          <span class="heading-light">诚实说，</span><strong class="heading-strong">银杏能做到什么程度</strong>
-        </h2>
-        <p>不同手机和微信版本的表现可能有差异。安装后，建议陪长辈试一次常用功能。</p>
-      </div>
-      <div class="matrix-grid" data-reveal-group>
-        <div class="matrix-col matrix-capability">
-          <h3>功能与支持范围</h3>
-          <div class="support-scope-list">
-            <article>
-              <strong>可以直接使用</strong>
-              <p>桌面、天气、电话联系人、视频联系人、应用管理和家属设置。</p>
-            </article>
-            <article>
-              <strong>指定设备已验证</strong>
-              <p>微信视频主动拨号已在 vivo V2285A、Android 15、微信 8.0.66 上跑通；微信语音 / 视频来电自动接听与通话声音辅助已在 vivo V1938CT、Android 10、微信 8.0.79 上验证，更多机型仍在验证。</p>
-            </article>
-            <article>
-              <strong>仍需扩充验证</strong>
-              <p>系统电话自动接听已完成软件适配，仍需真实 SIM 与更多厂商 ROM 验证。</p>
-            </article>
-            <article>
-              <strong>当前不支持</strong>
-              <p>远程协助、云同步和 iOS。</p>
-            </article>
-          </div>
-        </div>
-        <div class="matrix-col matrix-fit">
-          <h3>适不适合你</h3>
-          <div class="fit-grid">
-            <article class="fit-yes">
-              <strong>适合这样用</strong>
-              <ul>
-                <li>想给家里长辈换一个更简单的安卓桌面</li>
-                <li>长辈的手机功能太多，常用的电话、微信视频反而不好找</li>
-                <li>希望不用每次都跑一趟，也能帮忙把设置调好</li>
-              </ul>
-            </article>
-            <article class="fit-no">
-              <strong>暂时不适合</strong>
-              <ul>
-                <li>使用的是 iPhone 或其他 iOS 设备</li>
-                <li>需要远程协助或多设备云同步</li>
-                <li>手机厂商系统限制较多，部分功能可能仍需等待验证</li>
-              </ul>
-            </article>
-          </div>
-          <h3>每一版的四道门槛</h3>
-          <ol class="gate-list">
-            <li><strong>1</strong><p><span>自动化回归两轮一致</span>功能测试要连续跑两轮、结果完全一致才算通过。</p></li>
-            <li><strong>2</strong><p><span>核心功能真机冒烟</span>电话、微信视频这类核心功能会装到真机走一遍。</p></li>
-            <li><strong>3</strong><p><span>发布说明公开可查</span>改了什么、哪些还在验证，都写进<a href="./versions.html">历史版本</a>。</p></li>
-            <li><strong>4</strong><p><span>问题留痕，继续跟进</span>验证中发现的问题记下来，放进下一版继续跟。</p></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
     <section class="open-source section" id="open-source" aria-labelledby="open-source-title" data-reveal>
       <div>
         <h2 id="open-source-title">
@@ -378,23 +301,23 @@
       <div class="faq-list" data-reveal>
         <details>
           <summary>怎样把银杏设为手机首页？</summary>
-          <p>在安卓手机上下载并安装银杏，按提示选择默认桌面。也可以在系统设置中搜索「默认应用」，进入「桌面」或「主屏幕应用」选择银杏。</p>
+          <div class="faq-answer"><p>在安卓手机上下载并安装银杏，按提示选择默认桌面。也可以在系统设置中搜索「默认应用」，进入「桌面」或「主屏幕应用」选择银杏。</p></div>
         </details>
         <details>
           <summary>会替换手机里的系统功能吗？</summary>
-          <p>不会。银杏只是新的 Android 首页，电话、微信和其他应用仍然使用手机原有能力。</p>
+          <div class="faq-answer"><p>不会。银杏只是新的 Android 首页，电话、微信和其他应用仍然使用手机原有能力。</p></div>
         </details>
         <details>
           <summary>安装后还能换回原来的桌面吗？</summary>
-          <p>可以。随时进入系统的默认应用设置，重新选择原来的桌面即可。</p>
+          <div class="faq-answer"><p>可以。随时进入系统的默认应用设置，重新选择原来的桌面即可。</p></div>
         </details>
         <details>
           <summary>需要注册账号或付费吗？</summary>
-          <p>不需要。银杏免费下载、无广告，承诺永不收费、不设付费功能；详情见<a href="#open-source">许可说明</a>。</p>
+          <div class="faq-answer"><p>不需要。银杏免费下载、无广告，承诺永不收费、不设付费功能；详情见<a href="#open-source">许可说明</a>。</p></div>
         </details>
         <details>
           <summary>支持 iPhone 或 iOS 吗？</summary>
-          <p>不支持。银杏目前仅支持 Android 7 及以上系统。</p>
+          <div class="faq-answer"><p>不支持。银杏目前仅支持 Android 7 及以上系统。</p></div>
         </details>
       </div>
     </section>
